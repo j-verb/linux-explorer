@@ -1,0 +1,1439 @@
+[
+  {
+    "id": "linux:ls",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ls",
+    "category": "Files",
+    "summary": "List files and directories.",
+    "details": "Show entries in a directory, including their sizes, types and timestamps.",
+    "usage": "ls -lah",
+    "arguments": [
+      "-l — long listing",
+      "-a — include hidden entries",
+      "-h — human-readable sizes"
+    ],
+    "keywords": [
+      "list",
+      "display",
+      "show",
+      "files",
+      "folders",
+      "directory",
+      "hidden",
+      "permissions",
+      "sizes"
+    ],
+    "related": [
+      "find",
+      "stat",
+      "du"
+    ],
+    "risk": "Read-only example.",
+    "source": "man ls"
+  },
+  {
+    "id": "linux:find",
+    "domain": "linux",
+    "kind": "command",
+    "name": "find",
+    "category": "Files",
+    "summary": "Search for files and directories by conditions.",
+    "details": "Walk a directory tree and match names, types, ages or sizes. The example lists large regular files without deleting anything.",
+    "usage": "find . -type f -size +100M",
+    "arguments": [
+      ". — start in the current directory",
+      "-type f — regular files",
+      "-size +100M — larger than 100 MiB (rounded units)"
+    ],
+    "keywords": [
+      "find",
+      "large",
+      "files",
+      "big",
+      "search",
+      "directory",
+      "biggest",
+      "disk",
+      "storage"
+    ],
+    "related": [
+      "du",
+      "ls",
+      "locate"
+    ],
+    "risk": "Read-only example. -delete and -exec can modify files.",
+    "source": "man find"
+  },
+  {
+    "id": "linux:du",
+    "domain": "linux",
+    "kind": "command",
+    "name": "du",
+    "category": "Storage",
+    "summary": "Measure disk space used by files and directories.",
+    "details": "Estimate allocated disk usage. Summarize folders to identify large files or directories consuming storage.",
+    "usage": "du -ah . | sort -h | tail -n 20",
+    "arguments": [
+      "-a — include files",
+      "-h — human-readable sizes",
+      "sort -h — compare human-readable numbers",
+      "tail -n 20 — show largest 20 entries"
+    ],
+    "keywords": [
+      "disk",
+      "space",
+      "usage",
+      "hard",
+      "drive",
+      "storage",
+      "find",
+      "large",
+      "files",
+      "folders",
+      "consumption",
+      "size"
+    ],
+    "related": [
+      "df",
+      "ncdu",
+      "find"
+    ],
+    "risk": "Read-only example; scanning a large tree may take time.",
+    "source": "man du"
+  },
+  {
+    "id": "linux:df",
+    "domain": "linux",
+    "kind": "command",
+    "name": "df",
+    "category": "Storage",
+    "summary": "Show free and used space on mounted filesystems.",
+    "details": "Check available disk capacity and filesystem usage; use du to inspect individual directory sizes.",
+    "usage": "df -h",
+    "arguments": [
+      "-h — human-readable units"
+    ],
+    "keywords": [
+      "disk",
+      "storage",
+      "space",
+      "usage",
+      "capacity",
+      "available",
+      "full",
+      "hard",
+      "drive",
+      "filesystem",
+      "free"
+    ],
+    "related": [
+      "du",
+      "lsblk",
+      "ncdu"
+    ],
+    "risk": "Read-only example.",
+    "source": "man df"
+  },
+  {
+    "id": "linux:ncdu",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ncdu",
+    "category": "Storage",
+    "summary": "Explore disk usage interactively.",
+    "details": "Scan a directory tree and navigate a size-sorted view. Use read-only mode to identify large files safely.",
+    "usage": "ncdu -r .",
+    "arguments": [
+      "-r — read-only mode (disables deletion)",
+      ". — current directory"
+    ],
+    "keywords": [
+      "disk",
+      "space",
+      "usage",
+      "find",
+      "large",
+      "files",
+      "directories",
+      "consumption",
+      "storage"
+    ],
+    "related": [
+      "du",
+      "df",
+      "find"
+    ],
+    "risk": "Read-only example; ncdu is usually an optional package.",
+    "source": "man ncdu"
+  },
+  {
+    "id": "linux:lsblk",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lsblk",
+    "category": "Storage",
+    "summary": "List block devices and their partitions.",
+    "details": "Inspect device names, sizes and mounted filesystems. Useful before managing disks or USB drives.",
+    "usage": "lsblk -f",
+    "arguments": [
+      "-f — filesystem information"
+    ],
+    "keywords": [
+      "disk",
+      "storage",
+      "drive",
+      "partition",
+      "device",
+      "usb",
+      "filesystem",
+      "mount"
+    ],
+    "related": [
+      "df",
+      "blkid",
+      "mount"
+    ],
+    "risk": "Read-only example.",
+    "source": "man lsblk"
+  },
+  {
+    "id": "linux:blkid",
+    "domain": "linux",
+    "kind": "command",
+    "name": "blkid",
+    "category": "Storage",
+    "summary": "Identify block device filesystem metadata.",
+    "details": "Display filesystem type, label and UUID for detected devices. Some devices may require elevated privileges.",
+    "usage": "blkid",
+    "arguments": [],
+    "keywords": [
+      "disk",
+      "storage",
+      "drive",
+      "partition",
+      "uuid",
+      "filesystem",
+      "label"
+    ],
+    "related": [
+      "lsblk",
+      "mount"
+    ],
+    "risk": "Read-only example; may show cached or incomplete results without privileges.",
+    "source": "man blkid"
+  },
+  {
+    "id": "linux:mount",
+    "domain": "linux",
+    "kind": "command",
+    "name": "mount",
+    "category": "Storage",
+    "summary": "Inspect mounted filesystems or attach a filesystem.",
+    "details": "With no arguments, mount lists active mounts. Mounting or remounting changes system state and can require privileges.",
+    "usage": "mount",
+    "arguments": [],
+    "keywords": [
+      "disk",
+      "storage",
+      "drive",
+      "filesystem",
+      "partition",
+      "mount",
+      "usb"
+    ],
+    "related": [
+      "lsblk",
+      "df",
+      "umount"
+    ],
+    "risk": "Read-only example. Mount operations can alter system state.",
+    "source": "man mount"
+  },
+  {
+    "id": "linux:cat",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cat",
+    "category": "Files",
+    "summary": "Print or concatenate text files.",
+    "details": "Write file contents to standard output; convenient for small files.",
+    "usage": "cat notes.txt",
+    "arguments": [],
+    "keywords": [
+      "read",
+      "view",
+      "display",
+      "text",
+      "contents",
+      "file",
+      "concatenate"
+    ],
+    "related": [
+      "less",
+      "head",
+      "tail"
+    ],
+    "risk": "Read-only example; redirection can overwrite files.",
+    "source": "man cat"
+  },
+  {
+    "id": "linux:less",
+    "domain": "linux",
+    "kind": "command",
+    "name": "less",
+    "category": "Files",
+    "summary": "Browse text files one screen at a time.",
+    "details": "Scroll, search forward with /, and quit with q without editing a file.",
+    "usage": "less notes.txt",
+    "arguments": [],
+    "keywords": [
+      "read",
+      "view",
+      "text",
+      "file",
+      "scroll",
+      "pager",
+      "contents"
+    ],
+    "related": [
+      "cat",
+      "head",
+      "tail"
+    ],
+    "risk": "Read-only example.",
+    "source": "man less"
+  },
+  {
+    "id": "linux:head",
+    "domain": "linux",
+    "kind": "command",
+    "name": "head",
+    "category": "Files",
+    "summary": "Display the first lines of a file.",
+    "details": "Inspect the beginning of a text file, such as a CSV header or log.",
+    "usage": "head -n 20 notes.txt",
+    "arguments": [
+      "-n 20 — first twenty lines"
+    ],
+    "keywords": [
+      "read",
+      "view",
+      "text",
+      "file",
+      "first",
+      "lines",
+      "start",
+      "preview"
+    ],
+    "related": [
+      "tail",
+      "less",
+      "cat"
+    ],
+    "risk": "Read-only example.",
+    "source": "man head"
+  },
+  {
+    "id": "linux:tail",
+    "domain": "linux",
+    "kind": "command",
+    "name": "tail",
+    "category": "Files",
+    "summary": "Display the last lines of a file or follow a growing file.",
+    "details": "Follow live logs while they are appended. Press Ctrl+C to stop.",
+    "usage": "tail -f app.log",
+    "arguments": [
+      "-f — follow appended data"
+    ],
+    "keywords": [
+      "read",
+      "view",
+      "file",
+      "last",
+      "lines",
+      "live",
+      "log",
+      "monitor"
+    ],
+    "related": [
+      "head",
+      "journalctl",
+      "less"
+    ],
+    "risk": "Read-only example.",
+    "source": "man tail"
+  },
+  {
+    "id": "linux:grep",
+    "domain": "linux",
+    "kind": "command",
+    "name": "grep",
+    "category": "Text",
+    "summary": "Search text for matching lines.",
+    "details": "Find matching text in a file or across a directory tree. Quote the search pattern to keep the shell from interpreting it.",
+    "usage": "grep -in 'error' app.log",
+    "arguments": [
+      "-i — ignore case",
+      "-n — show line numbers"
+    ],
+    "keywords": [
+      "search",
+      "find",
+      "text",
+      "string",
+      "pattern",
+      "regex",
+      "matching",
+      "file",
+      "contents",
+      "logs"
+    ],
+    "related": [
+      "rg",
+      "find",
+      "awk"
+    ],
+    "risk": "Read-only example.",
+    "source": "man grep"
+  },
+  {
+    "id": "linux:rg",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rg",
+    "category": "Text",
+    "summary": "Search files recursively for matching text.",
+    "details": "Ripgrep is a fast optional text-search utility that respects ignore rules by default.",
+    "usage": "rg -n 'TODO' .",
+    "arguments": [
+      "-n — show line numbers"
+    ],
+    "keywords": [
+      "search",
+      "find",
+      "text",
+      "string",
+      "regex",
+      "files",
+      "source",
+      "code",
+      "pattern"
+    ],
+    "related": [
+      "grep",
+      "find"
+    ],
+    "risk": "Read-only example; ripgrep may need installation.",
+    "source": "man rg"
+  },
+  {
+    "id": "linux:awk",
+    "domain": "linux",
+    "kind": "command",
+    "name": "awk",
+    "category": "Text",
+    "summary": "Process records and fields in text.",
+    "details": "Select columns or compute values using a small pattern-action language.",
+    "usage": "awk '{print $1}' notes.txt",
+    "arguments": [
+      "$1 — first whitespace-delimited field",
+      "print — output the selected value"
+    ],
+    "keywords": [
+      "text",
+      "column",
+      "field",
+      "parse",
+      "extract",
+      "process",
+      "csv"
+    ],
+    "related": [
+      "cut",
+      "grep",
+      "sed"
+    ],
+    "risk": "Read-only example.",
+    "source": "man awk"
+  },
+  {
+    "id": "linux:sed",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sed",
+    "category": "Text",
+    "summary": "Transform text streams.",
+    "details": "Apply substitutions to each line and print the result. The example does not change the input file.",
+    "usage": "sed 's/old/new/g' notes.txt",
+    "arguments": [
+      "s/old/new/g — replace all matches per line"
+    ],
+    "keywords": [
+      "text",
+      "replace",
+      "substitute",
+      "edit",
+      "transform",
+      "string"
+    ],
+    "related": [
+      "awk",
+      "grep"
+    ],
+    "risk": "Read-only example; -i edits files in place.",
+    "source": "man sed"
+  },
+  {
+    "id": "linux:sort",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sort",
+    "category": "Text",
+    "summary": "Sort lines of text.",
+    "details": "Sort alphabetically or numerically. Use -h for human-readable size fields.",
+    "usage": "sort -n numbers.txt",
+    "arguments": [
+      "-n — numeric sort"
+    ],
+    "keywords": [
+      "sort",
+      "order",
+      "rank",
+      "numbers",
+      "lines",
+      "text",
+      "sizes"
+    ],
+    "related": [
+      "uniq",
+      "awk",
+      "du"
+    ],
+    "risk": "Read-only example.",
+    "source": "man sort"
+  },
+  {
+    "id": "linux:uniq",
+    "domain": "linux",
+    "kind": "command",
+    "name": "uniq",
+    "category": "Text",
+    "summary": "Filter adjacent duplicate lines.",
+    "details": "Combine with sort to count occurrences across unsorted input.",
+    "usage": "sort names.txt | uniq -c",
+    "arguments": [
+      "-c — count adjacent occurrences"
+    ],
+    "keywords": [
+      "duplicate",
+      "unique",
+      "count",
+      "repeated",
+      "lines",
+      "text"
+    ],
+    "related": [
+      "sort",
+      "awk"
+    ],
+    "risk": "Read-only example.",
+    "source": "man uniq"
+  },
+  {
+    "id": "linux:wc",
+    "domain": "linux",
+    "kind": "command",
+    "name": "wc",
+    "category": "Text",
+    "summary": "Count lines, words or bytes.",
+    "details": "Use -l to count newline characters, useful for rough record counts.",
+    "usage": "wc -l notes.txt",
+    "arguments": [
+      "-l — newline count"
+    ],
+    "keywords": [
+      "count",
+      "lines",
+      "words",
+      "bytes",
+      "file",
+      "text"
+    ],
+    "related": [
+      "awk",
+      "grep"
+    ],
+    "risk": "Read-only example.",
+    "source": "man wc"
+  },
+  {
+    "id": "linux:cut",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cut",
+    "category": "Text",
+    "summary": "Extract selected fields or characters from lines.",
+    "details": "Extract comma-delimited fields in simple text. This is not a full CSV parser.",
+    "usage": "cut -d ',' -f 1 data.csv",
+    "arguments": [
+      "-d ',' — comma delimiter",
+      "-f 1 — first field"
+    ],
+    "keywords": [
+      "text",
+      "column",
+      "field",
+      "extract",
+      "split",
+      "data"
+    ],
+    "related": [
+      "awk",
+      "sed"
+    ],
+    "risk": "Read-only example.",
+    "source": "man cut"
+  },
+  {
+    "id": "linux:mkdir",
+    "domain": "linux",
+    "kind": "command",
+    "name": "mkdir",
+    "category": "Files",
+    "summary": "Create directories.",
+    "details": "Use -p to create missing parent directories and tolerate already existing directories.",
+    "usage": "mkdir -p projects/demo",
+    "arguments": [
+      "-p — create missing parents"
+    ],
+    "keywords": [
+      "create",
+      "make",
+      "folder",
+      "directory",
+      "initialize"
+    ],
+    "related": [
+      "rmdir",
+      "ls"
+    ],
+    "risk": "Creates directories.",
+    "source": "man mkdir"
+  },
+  {
+    "id": "linux:cp",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cp",
+    "category": "Files",
+    "summary": "Copy files and directories.",
+    "details": "Use interactive confirmation for overwriting destination files.",
+    "usage": "cp -i notes.txt backup.txt",
+    "arguments": [
+      "-i — ask before overwriting"
+    ],
+    "keywords": [
+      "copy",
+      "duplicate",
+      "backup",
+      "file",
+      "folder"
+    ],
+    "related": [
+      "mv",
+      "rsync"
+    ],
+    "risk": "Writes destination files; verify paths.",
+    "source": "man cp"
+  },
+  {
+    "id": "linux:mv",
+    "domain": "linux",
+    "kind": "command",
+    "name": "mv",
+    "category": "Files",
+    "summary": "Rename or move files and directories.",
+    "details": "Use -i to request confirmation before replacing a destination file.",
+    "usage": "mv -i old.txt new.txt",
+    "arguments": [
+      "-i — ask before overwriting"
+    ],
+    "keywords": [
+      "move",
+      "rename",
+      "file",
+      "folder",
+      "directory"
+    ],
+    "related": [
+      "cp",
+      "rm"
+    ],
+    "risk": "Changes file locations; verify paths.",
+    "source": "man mv"
+  },
+  {
+    "id": "linux:rm",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rm",
+    "category": "Files",
+    "summary": "Remove files.",
+    "details": "Remove a selected regular file with interactive confirmation. Deletion normally bypasses the desktop trash.",
+    "usage": "rm -i unwanted.txt",
+    "arguments": [
+      "-i — prompt before removal"
+    ],
+    "keywords": [
+      "delete",
+      "remove",
+      "erase",
+      "file"
+    ],
+    "related": [
+      "rmdir",
+      "ls"
+    ],
+    "risk": "Destructive: deletes the chosen file; verify the path. Avoid recursive or forced removal unless necessary.",
+    "source": "man rm"
+  },
+  {
+    "id": "linux:rmdir",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rmdir",
+    "category": "Files",
+    "summary": "Remove empty directories.",
+    "details": "Unlike recursive removal, rmdir fails if the directory is not empty.",
+    "usage": "rmdir empty-folder",
+    "arguments": [],
+    "keywords": [
+      "delete",
+      "remove",
+      "erase",
+      "directory",
+      "folder",
+      "empty"
+    ],
+    "related": [
+      "rm",
+      "mkdir"
+    ],
+    "risk": "Destructive: removes an empty directory.",
+    "source": "man rmdir"
+  },
+  {
+    "id": "linux:stat",
+    "domain": "linux",
+    "kind": "command",
+    "name": "stat",
+    "category": "Files",
+    "summary": "Display detailed file metadata.",
+    "details": "Inspect mode, owner, size and timestamps.",
+    "usage": "stat notes.txt",
+    "arguments": [],
+    "keywords": [
+      "file",
+      "metadata",
+      "permission",
+      "owner",
+      "timestamp",
+      "size"
+    ],
+    "related": [
+      "ls",
+      "chmod"
+    ],
+    "risk": "Read-only example.",
+    "source": "man 1 stat"
+  },
+  {
+    "id": "linux:chmod",
+    "domain": "linux",
+    "kind": "command",
+    "name": "chmod",
+    "category": "Permissions",
+    "summary": "Change file permission bits.",
+    "details": "Grant the owner execute permission on a script without changing other users' permissions.",
+    "usage": "chmod u+x script.sh",
+    "arguments": [
+      "u+x — add execute permission for owner"
+    ],
+    "keywords": [
+      "change",
+      "file",
+      "permission",
+      "mode",
+      "executable",
+      "access"
+    ],
+    "related": [
+      "stat",
+      "ls",
+      "chown"
+    ],
+    "risk": "Changes access permissions; inspect the target first.",
+    "source": "man chmod"
+  },
+  {
+    "id": "linux:chown",
+    "domain": "linux",
+    "kind": "command",
+    "name": "chown",
+    "category": "Permissions",
+    "summary": "Change file ownership.",
+    "details": "Ownership changes may require privileges. Inspect the current owner before deciding on a change.",
+    "usage": "stat -c '%U:%G' notes.txt",
+    "arguments": [
+      "stat -c — show selected metadata fields"
+    ],
+    "keywords": [
+      "change",
+      "owner",
+      "ownership",
+      "user",
+      "group",
+      "file",
+      "permission"
+    ],
+    "related": [
+      "stat",
+      "chmod"
+    ],
+    "risk": "The inspection example is read-only; chown itself modifies ownership.",
+    "source": "man chown"
+  },
+  {
+    "id": "linux:ps",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ps",
+    "category": "Processes",
+    "summary": "List running processes.",
+    "details": "Show processes with their PID, user, CPU and memory usage.",
+    "usage": "ps aux",
+    "arguments": [
+      "a — other users' processes with terminals",
+      "u — user-oriented format",
+      "x — include processes without terminals"
+    ],
+    "keywords": [
+      "running",
+      "process",
+      "task",
+      "cpu",
+      "ram",
+      "memory",
+      "list"
+    ],
+    "related": [
+      "top",
+      "pgrep",
+      "kill"
+    ],
+    "risk": "Read-only example.",
+    "source": "man ps"
+  },
+  {
+    "id": "linux:top",
+    "domain": "linux",
+    "kind": "command",
+    "name": "top",
+    "category": "Processes",
+    "summary": "Monitor running processes and resource use.",
+    "details": "View a continuously updated process list, CPU usage and memory; q quits.",
+    "usage": "top",
+    "arguments": [],
+    "keywords": [
+      "running",
+      "process",
+      "task",
+      "cpu",
+      "ram",
+      "memory",
+      "usage",
+      "monitor"
+    ],
+    "related": [
+      "ps",
+      "free",
+      "uptime"
+    ],
+    "risk": "Read-only monitoring example; top also has interactive actions.",
+    "source": "man top"
+  },
+  {
+    "id": "linux:pgrep",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pgrep",
+    "category": "Processes",
+    "summary": "Find processes by name.",
+    "details": "Find process IDs and optionally matching command lines.",
+    "usage": "pgrep -a firefox",
+    "arguments": [
+      "-a — show PID and full command line"
+    ],
+    "keywords": [
+      "find",
+      "search",
+      "running",
+      "process",
+      "pid",
+      "task"
+    ],
+    "related": [
+      "ps",
+      "kill"
+    ],
+    "risk": "Read-only example.",
+    "source": "man pgrep"
+  },
+  {
+    "id": "linux:kill",
+    "domain": "linux",
+    "kind": "command",
+    "name": "kill",
+    "category": "Processes",
+    "summary": "Send a signal to a process.",
+    "details": "By default, requests termination with SIGTERM. Find the exact PID and inspect it before sending any signal.",
+    "usage": "ps -p 1234",
+    "arguments": [
+      "-p 1234 — inspect the chosen process ID"
+    ],
+    "keywords": [
+      "stop",
+      "terminate",
+      "signal",
+      "process",
+      "pid",
+      "task"
+    ],
+    "related": [
+      "pgrep",
+      "ps"
+    ],
+    "risk": "Inspection example only. kill can terminate processes or disrupt services.",
+    "source": "man kill"
+  },
+  {
+    "id": "linux:free",
+    "domain": "linux",
+    "kind": "command",
+    "name": "free",
+    "category": "Processes",
+    "summary": "Show system memory usage.",
+    "details": "Inspect total and available RAM and swap. Available memory is often more useful than the free column alone.",
+    "usage": "free -h",
+    "arguments": [
+      "-h — human-readable sizes"
+    ],
+    "keywords": [
+      "ram",
+      "memory",
+      "usage",
+      "free",
+      "available",
+      "swap"
+    ],
+    "related": [
+      "top",
+      "ps",
+      "uptime"
+    ],
+    "risk": "Read-only example.",
+    "source": "man free"
+  },
+  {
+    "id": "linux:uptime",
+    "domain": "linux",
+    "kind": "command",
+    "name": "uptime",
+    "category": "Processes",
+    "summary": "Show system uptime and load averages.",
+    "details": "Report how long the machine has run and recent load averages.",
+    "usage": "uptime",
+    "arguments": [],
+    "keywords": [
+      "system",
+      "uptime",
+      "load",
+      "cpu",
+      "running"
+    ],
+    "related": [
+      "top",
+      "free"
+    ],
+    "risk": "Read-only example.",
+    "source": "man uptime"
+  },
+  {
+    "id": "linux:systemctl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "systemctl",
+    "category": "System",
+    "summary": "Inspect and manage systemd services.",
+    "details": "List active and inactive service units. Systemd must be running for most service operations.",
+    "usage": "systemctl list-units --type=service --all",
+    "arguments": [
+      "--type=service — service units only",
+      "--all — include inactive loaded units"
+    ],
+    "keywords": [
+      "systemd",
+      "service",
+      "daemon",
+      "list",
+      "status",
+      "start",
+      "stop",
+      "restart"
+    ],
+    "related": [
+      "journalctl",
+      "ps"
+    ],
+    "risk": "Read-only example. Start, stop and restart change service state.",
+    "source": "man systemctl"
+  },
+  {
+    "id": "linux:journalctl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "journalctl",
+    "category": "System",
+    "summary": "Read the systemd journal.",
+    "details": "Inspect recent logs from the current boot. Access to some records depends on permissions.",
+    "usage": "journalctl -b -n 50",
+    "arguments": [
+      "-b — current boot",
+      "-n 50 — last fifty entries"
+    ],
+    "keywords": [
+      "systemd",
+      "journal",
+      "logs",
+      "errors",
+      "troubleshoot",
+      "boot",
+      "service"
+    ],
+    "related": [
+      "systemctl",
+      "dmesg",
+      "tail"
+    ],
+    "risk": "Read-only example.",
+    "source": "man journalctl"
+  },
+  {
+    "id": "linux:dmesg",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dmesg",
+    "category": "System",
+    "summary": "Inspect kernel messages.",
+    "details": "Read the kernel ring buffer for driver and hardware diagnostics. Access may be restricted.",
+    "usage": "dmesg | tail -n 30",
+    "arguments": [
+      "tail -n 30 — last thirty lines"
+    ],
+    "keywords": [
+      "kernel",
+      "log",
+      "messages",
+      "hardware",
+      "errors",
+      "boot"
+    ],
+    "related": [
+      "journalctl",
+      "lsblk"
+    ],
+    "risk": "Read-only example.",
+    "source": "man dmesg"
+  },
+  {
+    "id": "linux:uname",
+    "domain": "linux",
+    "kind": "command",
+    "name": "uname",
+    "category": "System",
+    "summary": "Print kernel and machine information.",
+    "details": "Inspect the kernel release and CPU architecture.",
+    "usage": "uname -a",
+    "arguments": [
+      "-a — all available system information"
+    ],
+    "keywords": [
+      "linux",
+      "kernel",
+      "version",
+      "architecture",
+      "system",
+      "information"
+    ],
+    "related": [
+      "uptime"
+    ],
+    "risk": "Read-only example.",
+    "source": "man uname"
+  },
+  {
+    "id": "linux:ip",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ip",
+    "category": "Network",
+    "summary": "Inspect network interfaces and routing.",
+    "details": "List network interfaces and their IP addresses.",
+    "usage": "ip address show",
+    "arguments": [
+      "address show — list interface addresses"
+    ],
+    "keywords": [
+      "network",
+      "interface",
+      "ip",
+      "address",
+      "route",
+      "ethernet",
+      "wifi"
+    ],
+    "related": [
+      "ss",
+      "ping"
+    ],
+    "risk": "Read-only example. Other ip subcommands can change networking.",
+    "source": "man ip"
+  },
+  {
+    "id": "linux:ss",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ss",
+    "category": "Network",
+    "summary": "Inspect sockets and listening ports.",
+    "details": "List listening TCP and UDP sockets without resolving names.",
+    "usage": "ss -lntu",
+    "arguments": [
+      "-l — listening sockets",
+      "-n — numeric addresses and ports",
+      "-t — TCP",
+      "-u — UDP"
+    ],
+    "keywords": [
+      "network",
+      "ports",
+      "listening",
+      "tcp",
+      "udp",
+      "socket",
+      "connection"
+    ],
+    "related": [
+      "ip",
+      "ping"
+    ],
+    "risk": "Read-only example.",
+    "source": "man ss"
+  },
+  {
+    "id": "linux:ping",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ping",
+    "category": "Network",
+    "summary": "Test IP reachability with ICMP echo requests.",
+    "details": "Send a limited number of probes to loopback to check the local IP stack.",
+    "usage": "ping -c 4 127.0.0.1",
+    "arguments": [
+      "-c 4 — send four probes"
+    ],
+    "keywords": [
+      "network",
+      "connectivity",
+      "latency",
+      "test",
+      "host"
+    ],
+    "related": [
+      "ip",
+      "ss"
+    ],
+    "risk": "Sends network packets; the example targets localhost.",
+    "source": "man ping"
+  },
+  {
+    "id": "linux:curl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "curl",
+    "category": "Network",
+    "summary": "Transfer data using URLs.",
+    "details": "Request headers from an example HTTPS site without saving a file.",
+    "usage": "curl -I https://example.com",
+    "arguments": [
+      "-I — request headers only"
+    ],
+    "keywords": [
+      "http",
+      "https",
+      "download",
+      "fetch",
+      "retrieve",
+      "web",
+      "request",
+      "url"
+    ],
+    "related": [
+      "wget"
+    ],
+    "risk": "Makes a network request; no file writes in this example.",
+    "source": "man curl"
+  },
+  {
+    "id": "linux:wget",
+    "domain": "linux",
+    "kind": "command",
+    "name": "wget",
+    "category": "Network",
+    "summary": "Download files from URLs.",
+    "details": "Fetch a file and use a chosen output path. Check the remote URL and local destination first.",
+    "usage": "wget -O example.html https://example.com",
+    "arguments": [
+      "-O example.html — output filename"
+    ],
+    "keywords": [
+      "download",
+      "fetch",
+      "retrieve",
+      "http",
+      "web",
+      "url",
+      "file"
+    ],
+    "related": [
+      "curl"
+    ],
+    "risk": "Makes a network request and writes or replaces the destination.",
+    "source": "man wget"
+  },
+  {
+    "id": "linux:apt",
+    "domain": "linux",
+    "kind": "command",
+    "name": "apt",
+    "category": "Packages",
+    "summary": "Search and manage packages on Debian and Ubuntu.",
+    "details": "Search package metadata already present on the system. Updating repositories and installing packages are separate actions.",
+    "usage": "apt search ripgrep",
+    "arguments": [
+      "search — search local package metadata"
+    ],
+    "keywords": [
+      "install",
+      "package",
+      "software",
+      "debian",
+      "ubuntu",
+      "search",
+      "dependency"
+    ],
+    "related": [
+      "dpkg",
+      "dnf"
+    ],
+    "risk": "Read-only example. Install, remove and upgrade change installed software.",
+    "source": "man apt"
+  },
+  {
+    "id": "linux:dnf",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dnf",
+    "category": "Packages",
+    "summary": "Search and manage packages on Fedora and other RPM distributions.",
+    "details": "Search for packages using cached repository metadata; cached metadata must exist.",
+    "usage": "dnf -C search ripgrep",
+    "arguments": [
+      "-C — cache-only mode",
+      "search — find package names and summaries"
+    ],
+    "keywords": [
+      "install",
+      "package",
+      "software",
+      "fedora",
+      "rpm",
+      "search",
+      "dependency"
+    ],
+    "related": [
+      "apt"
+    ],
+    "risk": "Read-only example using cached metadata. Other operations can modify the system.",
+    "source": "man dnf"
+  },
+  {
+    "id": "linux:dpkg",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dpkg",
+    "category": "Packages",
+    "summary": "Inspect and administer Debian packages.",
+    "details": "List installed packages from the local package database.",
+    "usage": "dpkg -l",
+    "arguments": [
+      "-l — list packages and their status"
+    ],
+    "keywords": [
+      "debian",
+      "ubuntu",
+      "package",
+      "list",
+      "installed",
+      "software"
+    ],
+    "related": [
+      "apt"
+    ],
+    "risk": "Read-only example. Installing or removing packages modifies the system.",
+    "source": "man dpkg"
+  },
+  {
+    "id": "linux:tar",
+    "domain": "linux",
+    "kind": "command",
+    "name": "tar",
+    "category": "Archives",
+    "summary": "Work with tar archives.",
+    "details": "List the names stored in an archive without extracting or modifying it.",
+    "usage": "tar -tf archive.tar",
+    "arguments": [
+      "-t — list archive contents",
+      "-f archive.tar — archive filename"
+    ],
+    "keywords": [
+      "archive",
+      "compress",
+      "extract",
+      "unpack",
+      "list",
+      "backup",
+      "files"
+    ],
+    "related": [
+      "gzip"
+    ],
+    "risk": "Read-only example; extraction writes files.",
+    "source": "man tar"
+  },
+  {
+    "id": "linux:gzip",
+    "domain": "linux",
+    "kind": "command",
+    "name": "gzip",
+    "category": "Archives",
+    "summary": "Compress or decompress files using gzip.",
+    "details": "Use -l to inspect compressed and uncompressed size information.",
+    "usage": "gzip -l file.gz",
+    "arguments": [
+      "-l — list compression information"
+    ],
+    "keywords": [
+      "gzip",
+      "compress",
+      "decompress",
+      "archive",
+      "zip",
+      "file"
+    ],
+    "related": [
+      "tar"
+    ],
+    "risk": "Read-only example. Compression or decompression can replace files.",
+    "source": "man gzip"
+  },
+  {
+    "id": "linux:rsync",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rsync",
+    "category": "Files",
+    "summary": "Synchronize files and directories.",
+    "details": "Preview a copy between directories without applying changes. A trailing slash on the source means copy its contents.",
+    "usage": "rsync -avn source/ backup/",
+    "arguments": [
+      "-a — archive mode",
+      "-v — verbose",
+      "-n — dry run"
+    ],
+    "keywords": [
+      "copy",
+      "backup",
+      "synchronize",
+      "transfer",
+      "files",
+      "directories"
+    ],
+    "related": [
+      "cp"
+    ],
+    "risk": "Dry-run example; removing -n allows writes. Avoid --delete unless carefully reviewed.",
+    "source": "man rsync"
+  },
+  {
+    "id": "linux:man",
+    "domain": "linux",
+    "kind": "command",
+    "name": "man",
+    "category": "Documentation",
+    "summary": "Read local manual pages.",
+    "details": "Open a locally installed reference page for a command. Press q to exit the pager.",
+    "usage": "man grep",
+    "arguments": [],
+    "keywords": [
+      "help",
+      "commands",
+      "manual",
+      "documentation",
+      "reference",
+      "usage",
+      "options",
+      "flags"
+    ],
+    "related": [
+      "apropos"
+    ],
+    "risk": "Read-only example.",
+    "source": "man man"
+  },
+  {
+    "id": "linux:apropos",
+    "domain": "linux",
+    "kind": "command",
+    "name": "apropos",
+    "category": "Documentation",
+    "summary": "Search local manual-page descriptions.",
+    "details": "Find manual pages by a keyword using the system's manual database.",
+    "usage": "apropos filesystem",
+    "arguments": [],
+    "keywords": [
+      "search",
+      "find",
+      "command",
+      "help",
+      "documentation",
+      "manual"
+    ],
+    "related": [
+      "man"
+    ],
+    "risk": "Read-only example; may require an initialized man database.",
+    "source": "man apropos"
+  }
+]
