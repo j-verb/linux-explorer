@@ -15,16 +15,16 @@ From the repository root:
 
 ```bash
 go version
-go mod tidy
-gofmt -w cmd internal
+go mod download
+mkdir -p build
 go build -o build/linux-explorer ./cmd/linux-explorer
 go test ./...
 go vet ./...
 ```
 
-The first `go mod tidy` downloads pinned dependencies and generates `go.sum`.
-Commit the generated `go.sum` and any required `go.mod` changes only after
-reviewing them. Subsequent builds can use the downloaded module cache. The
+The first `go mod download` fetches the pinned dependencies recorded in
+`go.mod` and `go.sum`. Run `go mod tidy` when changing dependencies and review
+any changes to both files. Subsequent builds can use the downloaded module cache. The
 dictionary itself requires no internet connection. The optional external
 manual/TLDR viewers have their own installation and network requirements.
 
@@ -73,7 +73,7 @@ The reference engine has no Linux-specific code or terminal dependency. The
 `Entry` structure uses a domain (linux, go, python, rust), kind, stable ID,
 name, category, summary, details, usage, argument notes, keywords, related
 names, safety notes, and source. CodeLex can extract this package to a shared
-module when a second real consumer exists; no cross-repository dependency is
+module once both applications are stable; no cross-repository dependency is
 introduced yet.
 
 At startup the app builds a small in-memory SQLite table and FTS5 index from
@@ -114,5 +114,6 @@ are not indexed yet and some commands require optional packages.
 
 The first preview is intentionally limited to curated reference content.
 Favorites, distro filters, automatic man-page indexing, package inventory,
-and a separate CodeLex dataset are future work. No unit tests or builds have
-been executed for this preview yet.
+are future work. The project owner built and tested this preview locally and
+reported successful search checks and unit tests. Automated CI verification
+is not yet configured for the Go preview.
