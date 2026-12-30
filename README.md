@@ -72,7 +72,7 @@ Run the shell test script from the repository root:
 
 ## Go / SQLite preview
 
-A new offline, task-based command dictionary is being developed alongside the
-legacy Bash utility. See [README-v2.md](README-v2.md) for source build instructions,
+An offline, task-based command dictionary with 227 curated Linux command
+references is available alongside the legacy Bash utility. See [README-v2.md](README-v2.md) for source build instructions,
 search examples, architecture, and testing. The preview binary builds into
 `build/linux-explorer`; the original `./linux-explorer` script remains unchanged.
