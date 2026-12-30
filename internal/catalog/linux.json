@@ -1435,5 +1435,4844 @@
     ],
     "risk": "Read-only example; may require an initialized man database.",
     "source": "man apropos"
+  },
+  {
+    "id": "linux:pwd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pwd",
+    "category": "Files",
+    "summary": "Print the current working directory.",
+    "details": "Show the absolute path of the directory in which commands are running. Physical mode resolves symbolic-link components.",
+    "usage": "pwd -P",
+    "arguments": [
+      "-P — physical path"
+    ],
+    "keywords": [
+      "current",
+      "working",
+      "directory",
+      "path",
+      "location",
+      "folder"
+    ],
+    "related": [
+      "cd",
+      "realpath",
+      "ls"
+    ],
+    "risk": "Read-only example.",
+    "source": "help pwd"
+  },
+  {
+    "id": "linux:cd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cd",
+    "category": "Files",
+    "summary": "Change the current shell's working directory.",
+    "details": "A Bash builtin: it changes the shell's own working directory. cd - returns to the previous directory; cd alone normally goes to HOME.",
+    "usage": "cd ~/Documents",
+    "arguments": [
+      "~/Documents — target directory",
+      "- — previous directory"
+    ],
+    "keywords": [
+      "change",
+      "navigate",
+      "directory",
+      "folder",
+      "go",
+      "shell",
+      "path"
+    ],
+    "related": [
+      "pwd",
+      "pushd",
+      "popd"
+    ],
+    "risk": "Changes shell location, not file contents.",
+    "source": "help cd"
+  },
+  {
+    "id": "linux:pushd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pushd",
+    "category": "Files",
+    "summary": "Change directory and save the previous location on the shell's directory stack.",
+    "details": "Useful when moving between project folders without remembering prior paths. Run dirs to display the stack.",
+    "usage": "pushd ~/Documents",
+    "arguments": [
+      "directory — push and navigate to location"
+    ],
+    "keywords": [
+      "directory",
+      "stack",
+      "navigate",
+      "folder",
+      "remember"
+    ],
+    "related": [
+      "cd",
+      "popd",
+      "dirs"
+    ],
+    "risk": "Changes shell working directory and stack.",
+    "source": "help pushd"
+  },
+  {
+    "id": "linux:popd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "popd",
+    "category": "Files",
+    "summary": "Remove the top directory-stack entry and return to the previous directory.",
+    "details": "Pairs with pushd in Bash. With no arguments it removes the current top entry and navigates to the next entry, if available.",
+    "usage": "popd",
+    "arguments": [
+      "no arguments — pop the top entry"
+    ],
+    "keywords": [
+      "directory",
+      "stack",
+      "navigate",
+      "return",
+      "previous"
+    ],
+    "related": [
+      "pushd",
+      "dirs",
+      "cd"
+    ],
+    "risk": "Changes shell location and stack.",
+    "source": "help popd"
+  },
+  {
+    "id": "linux:dirs",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dirs",
+    "category": "Files",
+    "summary": "Show the Bash directory stack.",
+    "details": "Print directories remembered by pushd, including the current directory.",
+    "usage": "dirs -v",
+    "arguments": [
+      "-v — display entries with numbers"
+    ],
+    "keywords": [
+      "directory",
+      "stack",
+      "list",
+      "path",
+      "folder"
+    ],
+    "related": [
+      "pushd",
+      "popd",
+      "pwd"
+    ],
+    "risk": "Read-only example.",
+    "source": "help dirs"
+  },
+  {
+    "id": "linux:tree",
+    "domain": "linux",
+    "kind": "command",
+    "name": "tree",
+    "category": "Files",
+    "summary": "Display a directory hierarchy as a tree.",
+    "details": "Optional utility that displays nested directories and filenames. Restrict depth when exploring large project trees.",
+    "usage": "tree -L 2 .",
+    "arguments": [
+      "-L 2 — descend at most two levels",
+      ". — current directory"
+    ],
+    "keywords": [
+      "tree",
+      "directory",
+      "folder",
+      "list",
+      "hierarchy",
+      "files"
+    ],
+    "related": [
+      "ls",
+      "find"
+    ],
+    "risk": "Read-only example; may reveal names of private files.",
+    "source": "man tree"
+  },
+  {
+    "id": "linux:locate",
+    "domain": "linux",
+    "kind": "command",
+    "name": "locate",
+    "category": "Files",
+    "summary": "Quickly search a filename index rather than walking the filesystem.",
+    "details": "Commonly provided by plocate or mlocate. Its index can be stale and may omit excluded or inaccessible paths. Use find for a live search.",
+    "usage": "locate -i README.md",
+    "arguments": [
+      "-i — ignore case",
+      "README.md — filename pattern"
+    ],
+    "keywords": [
+      "locate",
+      "search",
+      "find",
+      "file",
+      "name",
+      "indexed",
+      "filename"
+    ],
+    "related": [
+      "find",
+      "updatedb"
+    ],
+    "risk": "Read-only query; indexed results may be out of date.",
+    "source": "man locate"
+  },
+  {
+    "id": "linux:updatedb",
+    "domain": "linux",
+    "kind": "command",
+    "name": "updatedb",
+    "category": "Files",
+    "summary": "Refresh the filename index used by locate.",
+    "details": "Typically runs through a scheduled job and may need elevated permissions for a system-wide index. Use help to check available options and local configuration.",
+    "usage": "updatedb --help",
+    "arguments": [
+      "--help — display options"
+    ],
+    "keywords": [
+      "locate",
+      "update",
+      "index",
+      "files",
+      "search",
+      "database"
+    ],
+    "related": [
+      "locate",
+      "find"
+    ],
+    "risk": "Help is read-only; a real update scans files and writes an index.",
+    "source": "man updatedb"
+  },
+  {
+    "id": "linux:touch",
+    "domain": "linux",
+    "kind": "command",
+    "name": "touch",
+    "category": "Files",
+    "summary": "Create an empty file or update timestamps of an existing file.",
+    "details": "If the named file exists, touch normally changes its access and modification timestamps without changing contents.",
+    "usage": "touch notes.txt",
+    "arguments": [
+      "notes.txt — path to create or timestamp"
+    ],
+    "keywords": [
+      "create",
+      "empty",
+      "file",
+      "timestamp",
+      "modification"
+    ],
+    "related": [
+      "stat",
+      "mkdir"
+    ],
+    "risk": "Creates a file or modifies timestamps; check the target.",
+    "source": "man touch"
+  },
+  {
+    "id": "linux:file",
+    "domain": "linux",
+    "kind": "command",
+    "name": "file",
+    "category": "Files",
+    "summary": "Identify a file's format using its properties and contents.",
+    "details": "Inspects file signatures rather than relying only on filename extensions. Useful for unknown downloaded files and executables.",
+    "usage": "file report.pdf",
+    "arguments": [
+      "report.pdf — path to inspect"
+    ],
+    "keywords": [
+      "identify",
+      "type",
+      "format",
+      "binary",
+      "mime",
+      "file"
+    ],
+    "related": [
+      "stat",
+      "ls"
+    ],
+    "risk": "Read-only inspection; a file-type guess is not a security verdict.",
+    "source": "man file"
+  },
+  {
+    "id": "linux:realpath",
+    "domain": "linux",
+    "kind": "command",
+    "name": "realpath",
+    "category": "Files",
+    "summary": "Resolve a path to an absolute canonical path.",
+    "details": "Resolves symbolic links and dot segments; behavior for missing components depends on options.",
+    "usage": "realpath ./notes.txt",
+    "arguments": [
+      "./notes.txt — path to resolve"
+    ],
+    "keywords": [
+      "absolute",
+      "path",
+      "canonical",
+      "link",
+      "resolve"
+    ],
+    "related": [
+      "readlink",
+      "pwd"
+    ],
+    "risk": "Read-only example.",
+    "source": "man realpath"
+  },
+  {
+    "id": "linux:readlink",
+    "domain": "linux",
+    "kind": "command",
+    "name": "readlink",
+    "category": "Files",
+    "summary": "Display a symbolic link's target or resolve a path.",
+    "details": "GNU readlink -f canonicalizes a path by resolving links and directory components. Without options it prints the link's stored target.",
+    "usage": "readlink -f ./notes.txt",
+    "arguments": [
+      "-f — canonicalize the path"
+    ],
+    "keywords": [
+      "link",
+      "symbolic",
+      "symlink",
+      "path",
+      "resolve"
+    ],
+    "related": [
+      "realpath",
+      "ln"
+    ],
+    "risk": "Read-only example.",
+    "source": "man readlink"
+  },
+  {
+    "id": "linux:ln",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ln",
+    "category": "Files",
+    "summary": "Create a link to a file or directory.",
+    "details": "A symbolic link stores a path to its target; a hard link is another directory entry for the same inode on a filesystem. Relative symlink targets are relative to the link location.",
+    "usage": "ln -s notes.txt notes-link.txt",
+    "arguments": [
+      "-s — create a symbolic link",
+      "notes.txt — target",
+      "notes-link.txt — new name"
+    ],
+    "keywords": [
+      "create",
+      "link",
+      "symlink",
+      "hard",
+      "symbolic",
+      "shortcut"
+    ],
+    "related": [
+      "readlink",
+      "stat",
+      "ls"
+    ],
+    "risk": "Creates a link; avoid forcing replacement of an existing file.",
+    "source": "man ln"
+  },
+  {
+    "id": "linux:basename",
+    "domain": "linux",
+    "kind": "command",
+    "name": "basename",
+    "category": "Files",
+    "summary": "Strip leading directory components from a path.",
+    "details": "A string operation on a path; the file need not exist. An optional suffix can also be removed.",
+    "usage": "basename /home/john/notes.txt",
+    "arguments": [
+      "path — input string"
+    ],
+    "keywords": [
+      "basename",
+      "filename",
+      "path",
+      "strip",
+      "extract"
+    ],
+    "related": [
+      "dirname",
+      "realpath"
+    ],
+    "risk": "Read-only example.",
+    "source": "man basename"
+  },
+  {
+    "id": "linux:dirname",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dirname",
+    "category": "Files",
+    "summary": "Return the directory portion of a path string.",
+    "details": "Does not check that the directory exists. Useful in shell scripts when deriving a path from a filename.",
+    "usage": "dirname /home/john/notes.txt",
+    "arguments": [
+      "path — input string"
+    ],
+    "keywords": [
+      "directory",
+      "path",
+      "parent",
+      "filename",
+      "extract"
+    ],
+    "related": [
+      "basename",
+      "realpath"
+    ],
+    "risk": "Read-only example.",
+    "source": "man dirname"
+  },
+  {
+    "id": "linux:mktemp",
+    "domain": "linux",
+    "kind": "command",
+    "name": "mktemp",
+    "category": "Files",
+    "summary": "Create a temporary file or directory with a unique name.",
+    "details": "Creates a private temporary directory by default when using -d; prints its pathname. Save the result so you can clean up only the intended directory.",
+    "usage": "mktemp -d",
+    "arguments": [
+      "-d — create a directory instead of a file"
+    ],
+    "keywords": [
+      "temporary",
+      "file",
+      "directory",
+      "unique",
+      "scratch"
+    ],
+    "related": [
+      "mkdir",
+      "touch",
+      "rm"
+    ],
+    "risk": "Creates a real directory; clean it up deliberately.",
+    "source": "man mktemp"
+  },
+  {
+    "id": "linux:install",
+    "domain": "linux",
+    "kind": "command",
+    "name": "install",
+    "category": "Files",
+    "summary": "Copy a file and set installation permissions.",
+    "details": "GNU install is a file-copying tool, not a package manager. -D creates missing destination directories; -m sets the resulting mode.",
+    "usage": "install -Dm755 ./mytool \"$HOME/.local/bin/mytool\"",
+    "arguments": [
+      "-D — create destination parents",
+      "-m755 — set executable permissions"
+    ],
+    "keywords": [
+      "install",
+      "copy",
+      "executable",
+      "permission",
+      "binary",
+      "local"
+    ],
+    "related": [
+      "cp",
+      "chmod",
+      "mkdir"
+    ],
+    "risk": "Can replace a destination file. Install only trusted binaries.",
+    "source": "man install"
+  },
+  {
+    "id": "linux:sha256sum",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sha256sum",
+    "category": "Files",
+    "summary": "Compute or verify a file's SHA-256 checksum.",
+    "details": "Prints a cryptographic digest. Compare it to a checksum obtained from a trusted source; a matching digest alone does not establish authenticity if both sources are untrusted.",
+    "usage": "sha256sum archive.tar.gz",
+    "arguments": [
+      "archive.tar.gz — input file"
+    ],
+    "keywords": [
+      "checksum",
+      "hash",
+      "verify",
+      "integrity",
+      "sha256",
+      "file"
+    ],
+    "related": [
+      "sha512sum",
+      "md5sum"
+    ],
+    "risk": "Read-only example.",
+    "source": "man sha256sum"
+  },
+  {
+    "id": "linux:sha512sum",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sha512sum",
+    "category": "Files",
+    "summary": "Compute or verify a SHA-512 checksum.",
+    "details": "Another SHA-2 digest size. Use the exact algorithm supplied by the trusted publisher when validating a download.",
+    "usage": "sha512sum archive.tar.gz",
+    "arguments": [
+      "archive.tar.gz — input file"
+    ],
+    "keywords": [
+      "checksum",
+      "hash",
+      "verify",
+      "integrity",
+      "sha512"
+    ],
+    "related": [
+      "sha256sum",
+      "md5sum"
+    ],
+    "risk": "Read-only example.",
+    "source": "man sha512sum"
+  },
+  {
+    "id": "linux:md5sum",
+    "domain": "linux",
+    "kind": "command",
+    "name": "md5sum",
+    "category": "Files",
+    "summary": "Compute a legacy MD5 checksum.",
+    "details": "Useful for compatibility and accidental-corruption checks, but MD5 is collision-broken and inappropriate for adversarial integrity or authentication.",
+    "usage": "md5sum archive.tar.gz",
+    "arguments": [
+      "archive.tar.gz — input file"
+    ],
+    "keywords": [
+      "checksum",
+      "hash",
+      "legacy",
+      "md5",
+      "file"
+    ],
+    "related": [
+      "sha256sum",
+      "sha512sum"
+    ],
+    "risk": "Read-only; do not use MD5 as a security guarantee.",
+    "source": "man md5sum"
+  },
+  {
+    "id": "linux:diff",
+    "domain": "linux",
+    "kind": "command",
+    "name": "diff",
+    "category": "Files",
+    "summary": "Compare text files and report line differences.",
+    "details": "Unified output shows changes with context. Status 0 means same, 1 means different, and greater than 1 indicates trouble.",
+    "usage": "diff -u old.txt new.txt",
+    "arguments": [
+      "-u — unified format",
+      "old.txt new.txt — inputs"
+    ],
+    "keywords": [
+      "compare",
+      "difference",
+      "text",
+      "file",
+      "changes",
+      "patch"
+    ],
+    "related": [
+      "cmp",
+      "comm",
+      "git"
+    ],
+    "risk": "Read-only example.",
+    "source": "man diff"
+  },
+  {
+    "id": "linux:cmp",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cmp",
+    "category": "Files",
+    "summary": "Compare two files byte by byte.",
+    "details": "Reports the first differing byte by default. Useful for binaries where a line-based diff is not meaningful.",
+    "usage": "cmp first.bin second.bin",
+    "arguments": [
+      "first.bin second.bin — comparison files"
+    ],
+    "keywords": [
+      "compare",
+      "binary",
+      "bytes",
+      "difference",
+      "file"
+    ],
+    "related": [
+      "diff",
+      "sha256sum"
+    ],
+    "risk": "Read-only example.",
+    "source": "man cmp"
+  },
+  {
+    "id": "linux:split",
+    "domain": "linux",
+    "kind": "command",
+    "name": "split",
+    "category": "Files",
+    "summary": "Split an input file into separately named pieces.",
+    "details": "Creates numbered or alphabetically suffixed output files with the supplied prefix. Choose a new prefix in a separate output directory.",
+    "usage": "split -b 10M large.log chunk-",
+    "arguments": [
+      "-b 10M — maximum piece size",
+      "chunk- — output prefix"
+    ],
+    "keywords": [
+      "split",
+      "chunk",
+      "big",
+      "large",
+      "file",
+      "size"
+    ],
+    "related": [
+      "cat",
+      "wc"
+    ],
+    "risk": "Writes output files; check for name collisions and available disk space.",
+    "source": "man split"
+  },
+  {
+    "id": "linux:shred",
+    "domain": "linux",
+    "kind": "command",
+    "name": "shred",
+    "category": "Files",
+    "summary": "Overwrite a regular file to attempt to obscure its previous contents.",
+    "details": "Modern copy-on-write, journaled, compressed, network and SSD storage may retain other copies. This command is not a reliable universal secure-erasure method.",
+    "usage": "shred --help",
+    "arguments": [
+      "--help — inspect options"
+    ],
+    "keywords": [
+      "overwrite",
+      "delete",
+      "erase",
+      "file",
+      "secure",
+      "storage"
+    ],
+    "related": [
+      "rm",
+      "stat"
+    ],
+    "risk": "Help is read-only; actual shredding destroys data and may not remove cached or backed-up copies.",
+    "source": "man shred"
+  },
+  {
+    "id": "linux:tr",
+    "domain": "linux",
+    "kind": "command",
+    "name": "tr",
+    "category": "Text",
+    "summary": "Translate, delete or squeeze characters from standard input.",
+    "details": "Transforms a stream of characters, not filenames. Character classes depend on locale.",
+    "usage": "printf '%s\\n' 'hello' | tr '[:lower:]' '[:upper:]'",
+    "arguments": [
+      "[:lower:] — lowercase characters",
+      "[:upper:] — uppercase characters"
+    ],
+    "keywords": [
+      "translate",
+      "replace",
+      "uppercase",
+      "text",
+      "stream",
+      "characters"
+    ],
+    "related": [
+      "sed",
+      "awk",
+      "printf"
+    ],
+    "risk": "Read-only transformation unless redirected to a file.",
+    "source": "man tr"
+  },
+  {
+    "id": "linux:paste",
+    "domain": "linux",
+    "kind": "command",
+    "name": "paste",
+    "category": "Text",
+    "summary": "Merge corresponding lines from multiple text files.",
+    "details": "Reads files side by side and joins fields with a delimiter. This is not a full CSV encoder for values containing commas or quotes.",
+    "usage": "paste -d ',' names.txt scores.txt",
+    "arguments": [
+      "-d ',' — comma delimiter",
+      "names.txt scores.txt — input files"
+    ],
+    "keywords": [
+      "merge",
+      "columns",
+      "text",
+      "join",
+      "delimiter"
+    ],
+    "related": [
+      "join",
+      "cut",
+      "awk"
+    ],
+    "risk": "Read-only example.",
+    "source": "man paste"
+  },
+  {
+    "id": "linux:join",
+    "domain": "linux",
+    "kind": "command",
+    "name": "join",
+    "category": "Text",
+    "summary": "Join lines from two sorted files using a common field.",
+    "details": "By default matches on the first whitespace-delimited field in each file; sort both inputs using compatible keys and locale before joining.",
+    "usage": "join left.sorted right.sorted",
+    "arguments": [
+      "left.sorted right.sorted — sorted input files"
+    ],
+    "keywords": [
+      "join",
+      "combine",
+      "matching",
+      "key",
+      "text",
+      "columns"
+    ],
+    "related": [
+      "sort",
+      "paste",
+      "comm"
+    ],
+    "risk": "Read-only example; unsorted input can produce incorrect results.",
+    "source": "man join"
+  },
+  {
+    "id": "linux:comm",
+    "domain": "linux",
+    "kind": "command",
+    "name": "comm",
+    "category": "Text",
+    "summary": "Compare two sorted text files by line membership.",
+    "details": "Suppressing columns 1 and 2 keeps lines common to both sorted inputs.",
+    "usage": "comm -12 first.sorted second.sorted",
+    "arguments": [
+      "-1 — hide first-file-only lines",
+      "-2 — hide second-file-only lines"
+    ],
+    "keywords": [
+      "compare",
+      "common",
+      "intersection",
+      "set",
+      "text",
+      "sorted"
+    ],
+    "related": [
+      "sort",
+      "diff",
+      "join"
+    ],
+    "risk": "Read-only example; inputs must be appropriately sorted.",
+    "source": "man comm"
+  },
+  {
+    "id": "linux:tee",
+    "domain": "linux",
+    "kind": "command",
+    "name": "tee",
+    "category": "Text",
+    "summary": "Copy standard input to both standard output and a file.",
+    "details": "Useful for retaining output while also viewing it. Use -a to append instead of replacing a file.",
+    "usage": "printf '%s\\n' 'hello' | tee output.txt",
+    "arguments": [
+      "output.txt — destination",
+      "-a — append if needed"
+    ],
+    "keywords": [
+      "save",
+      "output",
+      "log",
+      "pipe",
+      "write",
+      "file"
+    ],
+    "related": [
+      "cat",
+      "printf"
+    ],
+    "risk": "Writes or replaces output.txt without -a.",
+    "source": "man tee"
+  },
+  {
+    "id": "linux:xargs",
+    "domain": "linux",
+    "kind": "command",
+    "name": "xargs",
+    "category": "Text",
+    "summary": "Build command arguments from standard input.",
+    "details": "The NUL-delimited form handles filenames containing spaces or newlines. GNU -r avoids invoking the command when there are no input items.",
+    "usage": "find . -type f -name '*.txt' -print0 | xargs -0 -r wc -l",
+    "arguments": [
+      "-0 — read NUL delimiters",
+      "-r — skip empty input"
+    ],
+    "keywords": [
+      "arguments",
+      "pipe",
+      "find",
+      "batch",
+      "files",
+      "command"
+    ],
+    "related": [
+      "find",
+      "wc"
+    ],
+    "risk": "Runs the given command on file arguments; this example only counts lines.",
+    "source": "man xargs"
+  },
+  {
+    "id": "linux:nl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nl",
+    "category": "Text",
+    "summary": "Number lines of a text file.",
+    "details": "Display line numbers including blank lines; useful when discussing code or configuration.",
+    "usage": "nl -ba notes.txt",
+    "arguments": [
+      "-b a — number all body lines"
+    ],
+    "keywords": [
+      "line",
+      "number",
+      "display",
+      "text",
+      "file"
+    ],
+    "related": [
+      "cat",
+      "less",
+      "wc"
+    ],
+    "risk": "Read-only example.",
+    "source": "man nl"
+  },
+  {
+    "id": "linux:column",
+    "domain": "linux",
+    "kind": "command",
+    "name": "column",
+    "category": "Text",
+    "summary": "Format delimited text into aligned columns.",
+    "details": "Creates an aligned table from simple delimiter-separated text. Not a full CSV parser; it does not honor arbitrary CSV quoting.",
+    "usage": "column -t -s ',' simple-table.txt",
+    "arguments": [
+      "-t — table layout",
+      "-s ',' — separator"
+    ],
+    "keywords": [
+      "align",
+      "table",
+      "columns",
+      "format",
+      "text"
+    ],
+    "related": [
+      "cut",
+      "paste",
+      "awk"
+    ],
+    "risk": "Read-only example.",
+    "source": "man column"
+  },
+  {
+    "id": "linux:fold",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fold",
+    "category": "Text",
+    "summary": "Wrap long input lines at a specified width.",
+    "details": "Attempts to wrap at spaces in -s mode; long uninterrupted words may still be split.",
+    "usage": "fold -s -w 80 notes.txt",
+    "arguments": [
+      "-s — break at spaces if possible",
+      "-w 80 — width"
+    ],
+    "keywords": [
+      "wrap",
+      "text",
+      "line",
+      "width",
+      "terminal"
+    ],
+    "related": [
+      "fmt",
+      "less"
+    ],
+    "risk": "Read-only example.",
+    "source": "man fold"
+  },
+  {
+    "id": "linux:fmt",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fmt",
+    "category": "Text",
+    "summary": "Reformat plain text into paragraphs of a selected width.",
+    "details": "Reflows paragraphs, so unsuitable for files where indentation or fixed line boundaries have meaning, such as many source files.",
+    "usage": "fmt -w 72 notes.txt",
+    "arguments": [
+      "-w 72 — target maximum width"
+    ],
+    "keywords": [
+      "format",
+      "paragraph",
+      "wrap",
+      "line",
+      "text"
+    ],
+    "related": [
+      "fold",
+      "sed"
+    ],
+    "risk": "Read-only unless output is redirected.",
+    "source": "man fmt"
+  },
+  {
+    "id": "linux:strings",
+    "domain": "linux",
+    "kind": "command",
+    "name": "strings",
+    "category": "Text",
+    "summary": "Show printable character sequences inside binary data.",
+    "details": "Useful for rough inspection of an unfamiliar binary. It does not execute the binary, and printed strings do not prove safety or maliciousness.",
+    "usage": "strings -n 8 executable.bin",
+    "arguments": [
+      "-n 8 — minimum sequence length"
+    ],
+    "keywords": [
+      "binary",
+      "printable",
+      "text",
+      "inspect",
+      "file"
+    ],
+    "related": [
+      "file",
+      "hexdump"
+    ],
+    "risk": "Read-only; output may contain sensitive strings.",
+    "source": "man strings"
+  },
+  {
+    "id": "linux:hexdump",
+    "domain": "linux",
+    "kind": "command",
+    "name": "hexdump",
+    "category": "Text",
+    "summary": "Display bytes of a file in hexadecimal form.",
+    "details": "Canonical output includes offsets, hex bytes and printable characters. Use head or a byte limit for large files.",
+    "usage": "hexdump -C sample.bin",
+    "arguments": [
+      "-C — canonical hex and ASCII display"
+    ],
+    "keywords": [
+      "hex",
+      "binary",
+      "bytes",
+      "inspect",
+      "dump"
+    ],
+    "related": [
+      "od",
+      "file",
+      "strings"
+    ],
+    "risk": "Read-only example.",
+    "source": "man hexdump"
+  },
+  {
+    "id": "linux:od",
+    "domain": "linux",
+    "kind": "command",
+    "name": "od",
+    "category": "Text",
+    "summary": "Dump file bytes in a chosen representation.",
+    "details": "Displays the first 16 bytes as hexadecimal values without an address column.",
+    "usage": "od -An -tx1 -N 16 sample.bin",
+    "arguments": [
+      "-An — suppress offsets",
+      "-tx1 — one-byte hexadecimal",
+      "-N 16 — byte count"
+    ],
+    "keywords": [
+      "bytes",
+      "hex",
+      "octal",
+      "binary",
+      "inspect"
+    ],
+    "related": [
+      "hexdump",
+      "file"
+    ],
+    "risk": "Read-only example.",
+    "source": "man od"
+  },
+  {
+    "id": "linux:base64",
+    "domain": "linux",
+    "kind": "command",
+    "name": "base64",
+    "category": "Text",
+    "summary": "Encode or decode binary data as printable text.",
+    "details": "Base64 is a representation, not encryption. GNU base64 -d decodes input back to bytes.",
+    "usage": "printf '%s' 'hello' | base64",
+    "arguments": [
+      "-d — decode (when needed)"
+    ],
+    "keywords": [
+      "encode",
+      "decode",
+      "base64",
+      "binary",
+      "text"
+    ],
+    "related": [
+      "printf",
+      "xxd"
+    ],
+    "risk": "Read-only transformation; never treat encoded secrets as encrypted.",
+    "source": "man base64"
+  },
+  {
+    "id": "linux:xxd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "xxd",
+    "category": "Text",
+    "summary": "Produce a hex dump or reconstruct bytes from a compatible dump.",
+    "details": "Commonly supplied by the xxd or Vim package. -r reverses a compatible hex dump.",
+    "usage": "xxd -l 32 sample.bin",
+    "arguments": [
+      "-l 32 — limit to 32 bytes"
+    ],
+    "keywords": [
+      "hex",
+      "dump",
+      "binary",
+      "bytes",
+      "convert",
+      "reverse"
+    ],
+    "related": [
+      "hexdump",
+      "od"
+    ],
+    "risk": "Read-only example; reverse mode can write or overwrite output files.",
+    "source": "man xxd"
+  },
+  {
+    "id": "linux:jq",
+    "domain": "linux",
+    "kind": "command",
+    "name": "jq",
+    "category": "Text",
+    "summary": "Query and transform JSON data.",
+    "details": "Optional JSON processor with filters, array operations and object construction. Use -r to print a string without JSON quoting.",
+    "usage": "jq '.name' data.json",
+    "arguments": [
+      ".name — field filter",
+      "data.json — input"
+    ],
+    "keywords": [
+      "json",
+      "parse",
+      "filter",
+      "extract",
+      "query",
+      "data"
+    ],
+    "related": [
+      "python3",
+      "awk"
+    ],
+    "risk": "Read-only example; use a new output file if transforming data.",
+    "source": "man jq"
+  },
+  {
+    "id": "linux:printf",
+    "domain": "linux",
+    "kind": "command",
+    "name": "printf",
+    "category": "Text",
+    "summary": "Format and print values in a shell or pipeline.",
+    "details": "Use a fixed format string and supply separate arguments for untrusted values. Unlike echo, printf has explicit formatting placeholders.",
+    "usage": "printf '%s: %d\\n' 'count' 7",
+    "arguments": [
+      "%s — string",
+      "%d — decimal integer"
+    ],
+    "keywords": [
+      "print",
+      "format",
+      "output",
+      "text",
+      "shell"
+    ],
+    "related": [
+      "echo",
+      "tee"
+    ],
+    "risk": "Read-only output.",
+    "source": "help printf"
+  },
+  {
+    "id": "linux:echo",
+    "domain": "linux",
+    "kind": "command",
+    "name": "echo",
+    "category": "Text",
+    "summary": "Display arguments as text.",
+    "details": "Handy for simple messages. Behavior of options and backslash escapes varies by implementation; use printf for precise formatting.",
+    "usage": "echo \"Hello Linux\"",
+    "arguments": [
+      "quoted argument — text to display"
+    ],
+    "keywords": [
+      "print",
+      "display",
+      "output",
+      "shell",
+      "text"
+    ],
+    "related": [
+      "printf",
+      "tee"
+    ],
+    "risk": "Read-only output.",
+    "source": "help echo"
+  },
+  {
+    "id": "linux:findmnt",
+    "domain": "linux",
+    "kind": "command",
+    "name": "findmnt",
+    "category": "Storage",
+    "summary": "Show mounted filesystems and mount relationships.",
+    "details": "Displays the active mount hierarchy and optional filesystem details; helpful when a storage path is on an unexpected device.",
+    "usage": "findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS",
+    "arguments": [
+      "-o — columns to display"
+    ],
+    "keywords": [
+      "mount",
+      "filesystem",
+      "disk",
+      "mounted",
+      "device",
+      "storage"
+    ],
+    "related": [
+      "mount",
+      "lsblk",
+      "df"
+    ],
+    "risk": "Read-only example.",
+    "source": "man findmnt"
+  },
+  {
+    "id": "linux:fdisk",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fdisk",
+    "category": "Storage",
+    "summary": "Inspect disk partition information.",
+    "details": "Lists partition tables on visible devices. May require elevated permissions to read some disks. Interactive partition editing is a separate operation.",
+    "usage": "fdisk -l",
+    "arguments": [
+      "-l — list partitions"
+    ],
+    "keywords": [
+      "partition",
+      "disk",
+      "storage",
+      "drive",
+      "device",
+      "table"
+    ],
+    "related": [
+      "lsblk",
+      "parted",
+      "blkid"
+    ],
+    "risk": "List mode is read-only; interactive fdisk can irreversibly change partition tables.",
+    "source": "man fdisk"
+  },
+  {
+    "id": "linux:parted",
+    "domain": "linux",
+    "kind": "command",
+    "name": "parted",
+    "category": "Storage",
+    "summary": "Inspect and manage disk partition tables.",
+    "details": "Lists partitions on accessible devices. Root access may be needed. Be cautious: parted also supports immediate partition table changes.",
+    "usage": "parted -l",
+    "arguments": [
+      "-l — list partitions"
+    ],
+    "keywords": [
+      "partition",
+      "disk",
+      "storage",
+      "drive",
+      "size",
+      "table"
+    ],
+    "related": [
+      "fdisk",
+      "lsblk",
+      "findmnt"
+    ],
+    "risk": "Listing is informational; editing or accepting a repair can alter the disk.",
+    "source": "man parted"
+  },
+  {
+    "id": "linux:swapon",
+    "domain": "linux",
+    "kind": "command",
+    "name": "swapon",
+    "category": "Storage",
+    "summary": "Display configured and active swap space.",
+    "details": "Reports current swap devices/files, sizes and usage. Other forms activate swap and may need privileges.",
+    "usage": "swapon --show",
+    "arguments": [
+      "--show — display active swap"
+    ],
+    "keywords": [
+      "swap",
+      "memory",
+      "disk",
+      "virtual",
+      "storage"
+    ],
+    "related": [
+      "free",
+      "lsblk"
+    ],
+    "risk": "Read-only example.",
+    "source": "man swapon"
+  },
+  {
+    "id": "linux:vmstat",
+    "domain": "linux",
+    "kind": "command",
+    "name": "vmstat",
+    "category": "Storage",
+    "summary": "Report virtual memory, process and CPU statistics.",
+    "details": "Shows a snapshot and then periodic activity summaries. The first row usually reflects averages since boot; later rows reflect intervals.",
+    "usage": "vmstat 1 5",
+    "arguments": [
+      "1 — interval in seconds",
+      "5 — report count"
+    ],
+    "keywords": [
+      "memory",
+      "ram",
+      "cpu",
+      "process",
+      "swap",
+      "performance"
+    ],
+    "related": [
+      "free",
+      "top",
+      "iostat"
+    ],
+    "risk": "Read-only example.",
+    "source": "man vmstat"
+  },
+  {
+    "id": "linux:iostat",
+    "domain": "linux",
+    "kind": "command",
+    "name": "iostat",
+    "category": "Storage",
+    "summary": "Report CPU and block-device I/O statistics.",
+    "details": "Provided by sysstat. Extended disk statistics help identify high latency or busy devices. Interpret against actual workload and device type.",
+    "usage": "iostat -dx 1 3",
+    "arguments": [
+      "-d — device report",
+      "-x — extended",
+      "1 3 — interval and count"
+    ],
+    "keywords": [
+      "disk",
+      "io",
+      "performance",
+      "latency",
+      "storage",
+      "read",
+      "write"
+    ],
+    "related": [
+      "vmstat",
+      "iotop",
+      "lsblk"
+    ],
+    "risk": "Read-only monitoring.",
+    "source": "man iostat"
+  },
+  {
+    "id": "linux:iotop",
+    "domain": "linux",
+    "kind": "command",
+    "name": "iotop",
+    "category": "Storage",
+    "summary": "Monitor disk I/O activity by process.",
+    "details": "Optional tool; access to per-process I/O data may require privileges and compatible kernel accounting. Filtered output shows active I/O.",
+    "usage": "iotop -o",
+    "arguments": [
+      "-o — show tasks doing I/O"
+    ],
+    "keywords": [
+      "disk",
+      "io",
+      "process",
+      "storage",
+      "activity",
+      "performance"
+    ],
+    "related": [
+      "iostat",
+      "top",
+      "pidstat"
+    ],
+    "risk": "Monitoring is read-only; avoid unnecessary elevation.",
+    "source": "man iotop"
+  },
+  {
+    "id": "linux:lsof",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lsof",
+    "category": "Storage",
+    "summary": "List open files, sockets and file descriptors.",
+    "details": "Inspect files opened by a process, including network sockets and deleted files still held open. Without extra privilege, some processes may not be visible.",
+    "usage": "lsof -p $$",
+    "arguments": [
+      "-p — process ID filter",
+      "$$ — current shell PID"
+    ],
+    "keywords": [
+      "open",
+      "files",
+      "port",
+      "process",
+      "descriptor",
+      "sockets"
+    ],
+    "related": [
+      "fuser",
+      "ss",
+      "ps"
+    ],
+    "risk": "Read-only; output can reveal private paths.",
+    "source": "man lsof"
+  },
+  {
+    "id": "linux:fuser",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fuser",
+    "category": "Storage",
+    "summary": "Identify processes using a file, directory or filesystem.",
+    "details": "Verbose mode shows processes accessing the specified path, subject to permissions. This can help identify why a location appears busy.",
+    "usage": "fuser -v .",
+    "arguments": [
+      "-v — verbose details",
+      ". — current directory"
+    ],
+    "keywords": [
+      "file",
+      "busy",
+      "process",
+      "mount",
+      "access",
+      "lock"
+    ],
+    "related": [
+      "lsof",
+      "findmnt",
+      "ps"
+    ],
+    "risk": "Read-only example; -k sends signals and may terminate programs.",
+    "source": "man fuser"
+  },
+  {
+    "id": "linux:sync",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sync",
+    "category": "Storage",
+    "summary": "Flush cached filesystem data toward persistent storage.",
+    "details": "Requests flushing of pending writes. Useful before removing storage, but still unmount or eject it properly; sync is not a backup or integrity test.",
+    "usage": "sync",
+    "arguments": [
+      "no arguments — synchronize pending writes"
+    ],
+    "keywords": [
+      "disk",
+      "flush",
+      "filesystem",
+      "storage",
+      "cache",
+      "write"
+    ],
+    "related": [
+      "umount",
+      "mount"
+    ],
+    "risk": "May take time and trigger disk activity; does not delete files.",
+    "source": "man sync"
+  },
+  {
+    "id": "linux:umount",
+    "domain": "linux",
+    "kind": "command",
+    "name": "umount",
+    "category": "Storage",
+    "summary": "Detach a mounted filesystem.",
+    "details": "Use findmnt to identify the mount point and review processes using it before unmounting. Unmounting normally requires appropriate permissions.",
+    "usage": "umount --help",
+    "arguments": [
+      "--help — inspect options"
+    ],
+    "keywords": [
+      "unmount",
+      "mount",
+      "filesystem",
+      "detach",
+      "disk"
+    ],
+    "related": [
+      "findmnt",
+      "fuser",
+      "mount"
+    ],
+    "risk": "Help is read-only; unmounting active filesystems can disrupt applications.",
+    "source": "man umount"
+  },
+  {
+    "id": "linux:id",
+    "domain": "linux",
+    "kind": "command",
+    "name": "id",
+    "category": "Permissions",
+    "summary": "Display a user's UID, GID and group memberships.",
+    "details": "With no username, reports the current process's real and effective identifiers and supplementary groups.",
+    "usage": "id",
+    "arguments": [
+      "no arguments — current user"
+    ],
+    "keywords": [
+      "user",
+      "uid",
+      "gid",
+      "group",
+      "permission",
+      "identity"
+    ],
+    "related": [
+      "whoami",
+      "groups",
+      "getent"
+    ],
+    "risk": "Read-only example.",
+    "source": "man id"
+  },
+  {
+    "id": "linux:whoami",
+    "domain": "linux",
+    "kind": "command",
+    "name": "whoami",
+    "category": "Permissions",
+    "summary": "Print the current effective username.",
+    "details": "Reports the username associated with the effective user ID. It may differ from the original login identity after switching users.",
+    "usage": "whoami",
+    "arguments": [
+      "no arguments — effective user"
+    ],
+    "keywords": [
+      "user",
+      "current",
+      "name",
+      "identity",
+      "account"
+    ],
+    "related": [
+      "id",
+      "who"
+    ],
+    "risk": "Read-only example.",
+    "source": "man whoami"
+  },
+  {
+    "id": "linux:groups",
+    "domain": "linux",
+    "kind": "command",
+    "name": "groups",
+    "category": "Permissions",
+    "summary": "Display group memberships for a user.",
+    "details": "With no argument, shows groups for the current process. Changes to account membership may require a new login session to take effect.",
+    "usage": "groups",
+    "arguments": [
+      "no arguments — current user"
+    ],
+    "keywords": [
+      "user",
+      "groups",
+      "membership",
+      "permissions",
+      "account"
+    ],
+    "related": [
+      "id",
+      "getent"
+    ],
+    "risk": "Read-only example.",
+    "source": "man groups"
+  },
+  {
+    "id": "linux:umask",
+    "domain": "linux",
+    "kind": "command",
+    "name": "umask",
+    "category": "Permissions",
+    "summary": "Display or change the shell's default permission mask.",
+    "details": "Shows the mask in symbolic form. Programs' requested modes are restricted by the mask when creating new files and directories.",
+    "usage": "umask -S",
+    "arguments": [
+      "-S — symbolic display"
+    ],
+    "keywords": [
+      "permission",
+      "mask",
+      "default",
+      "create",
+      "file",
+      "shell"
+    ],
+    "related": [
+      "chmod",
+      "stat"
+    ],
+    "risk": "Display is read-only; setting a mask changes future creation permissions.",
+    "source": "help umask"
+  },
+  {
+    "id": "linux:getfacl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "getfacl",
+    "category": "Permissions",
+    "summary": "Display access-control lists for a file or directory.",
+    "details": "Provided by the acl package on many distributions. ACLs can define extra user/group access beyond traditional owner/group/other permissions.",
+    "usage": "getfacl notes.txt",
+    "arguments": [
+      "notes.txt — file to inspect"
+    ],
+    "keywords": [
+      "permission",
+      "acl",
+      "access",
+      "file",
+      "group",
+      "owner"
+    ],
+    "related": [
+      "setfacl",
+      "chmod",
+      "stat"
+    ],
+    "risk": "Read-only example.",
+    "source": "man getfacl"
+  },
+  {
+    "id": "linux:setfacl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "setfacl",
+    "category": "Permissions",
+    "summary": "Manage extended filesystem access-control lists.",
+    "details": "GNU/Linux ACL utility. Test mode previews the resulting ACL rather than setting it; replace john with an existing intended username.",
+    "usage": "setfacl --test -m u:john:r notes.txt",
+    "arguments": [
+      "--test — do not apply changes",
+      "-m — modify ACL entry",
+      "u:john:r — named user read access"
+    ],
+    "keywords": [
+      "permission",
+      "acl",
+      "grant",
+      "access",
+      "file",
+      "user"
+    ],
+    "related": [
+      "getfacl",
+      "chmod"
+    ],
+    "risk": "Test mode is non-modifying; real ACL changes can expose or restrict data.",
+    "source": "man setfacl"
+  },
+  {
+    "id": "linux:chgrp",
+    "domain": "linux",
+    "kind": "command",
+    "name": "chgrp",
+    "category": "Permissions",
+    "summary": "Change a file's group ownership.",
+    "details": "A file owner may change its group to an authorized group; other changes require privileges. Inspect existing ownership with ls -l or stat first.",
+    "usage": "chgrp --help",
+    "arguments": [
+      "--help — view options"
+    ],
+    "keywords": [
+      "group",
+      "ownership",
+      "permission",
+      "file",
+      "owner"
+    ],
+    "related": [
+      "chown",
+      "chmod",
+      "groups"
+    ],
+    "risk": "Help is read-only; real changes affect file access.",
+    "source": "man chgrp"
+  },
+  {
+    "id": "linux:getent",
+    "domain": "linux",
+    "kind": "command",
+    "name": "getent",
+    "category": "System",
+    "summary": "Query system account, group, host and other name-service databases.",
+    "details": "Consults configured sources using the name-service switch, not just local text files.",
+    "usage": "getent passwd \"$USER\"",
+    "arguments": [
+      "passwd — account database",
+      "$USER — requested username"
+    ],
+    "keywords": [
+      "user",
+      "account",
+      "group",
+      "lookup",
+      "nss",
+      "database",
+      "list"
+    ],
+    "related": [
+      "id",
+      "groups",
+      "hostname"
+    ],
+    "risk": "Read-only example; account records may contain private information.",
+    "source": "man getent"
+  },
+  {
+    "id": "linux:who",
+    "domain": "linux",
+    "kind": "command",
+    "name": "who",
+    "category": "System",
+    "summary": "List users recorded as logged in.",
+    "details": "Shows sessions from system login records. Containers or some terminal sessions may not appear in the accounting database.",
+    "usage": "who",
+    "arguments": [
+      "no arguments — current login records"
+    ],
+    "keywords": [
+      "login",
+      "logged",
+      "users",
+      "sessions",
+      "terminal"
+    ],
+    "related": [
+      "w",
+      "last",
+      "whoami"
+    ],
+    "risk": "Read-only example; output may reveal login addresses.",
+    "source": "man who"
+  },
+  {
+    "id": "linux:w",
+    "domain": "linux",
+    "kind": "command",
+    "name": "w",
+    "category": "System",
+    "summary": "Display logged-in users and their current session activity.",
+    "details": "Combines login session data with load averages and process information, subject to permissions.",
+    "usage": "w",
+    "arguments": [
+      "no arguments — session summary"
+    ],
+    "keywords": [
+      "users",
+      "login",
+      "sessions",
+      "activity",
+      "load",
+      "process"
+    ],
+    "related": [
+      "who",
+      "uptime",
+      "ps"
+    ],
+    "risk": "Read-only example; output may reveal command lines.",
+    "source": "man w"
+  },
+  {
+    "id": "linux:last",
+    "domain": "linux",
+    "kind": "command",
+    "name": "last",
+    "category": "System",
+    "summary": "Inspect recorded recent login and reboot history.",
+    "details": "Reads the system's login accounting history if available. Records are not always complete or present on all distributions.",
+    "usage": "last -n 10",
+    "arguments": [
+      "-n 10 — display up to ten records"
+    ],
+    "keywords": [
+      "login",
+      "history",
+      "reboot",
+      "user",
+      "sessions"
+    ],
+    "related": [
+      "who",
+      "w",
+      "journalctl"
+    ],
+    "risk": "Read-only example; logs may contain private information.",
+    "source": "man last"
+  },
+  {
+    "id": "linux:hostnamectl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "hostnamectl",
+    "category": "System",
+    "summary": "Inspect host name and system identity information.",
+    "details": "On systemd-based systems, reports the configured hostname, operating system and relevant hardware/virtualization information.",
+    "usage": "hostnamectl status",
+    "arguments": [
+      "status — display current configuration"
+    ],
+    "keywords": [
+      "hostname",
+      "computer",
+      "machine",
+      "identity",
+      "os"
+    ],
+    "related": [
+      "hostname",
+      "uname",
+      "lsb_release"
+    ],
+    "risk": "Read-only example; set-hostname modifies system settings.",
+    "source": "man hostnamectl"
+  },
+  {
+    "id": "linux:hostname",
+    "domain": "linux",
+    "kind": "command",
+    "name": "hostname",
+    "category": "System",
+    "summary": "Display the machine's configured host name.",
+    "details": "With no arguments, prints the current kernel hostname. Other options and name-setting behavior vary by implementation.",
+    "usage": "hostname",
+    "arguments": [
+      "no arguments — print name"
+    ],
+    "keywords": [
+      "host",
+      "name",
+      "machine",
+      "computer",
+      "system"
+    ],
+    "related": [
+      "hostnamectl",
+      "uname"
+    ],
+    "risk": "Read-only example.",
+    "source": "man hostname"
+  },
+  {
+    "id": "linux:timedatectl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "timedatectl",
+    "category": "System",
+    "summary": "Inspect system clock, timezone and synchronization status.",
+    "details": "On systemd systems, reports local and universal time, timezone and time synchronization information.",
+    "usage": "timedatectl status",
+    "arguments": [
+      "status — display time settings"
+    ],
+    "keywords": [
+      "time",
+      "date",
+      "timezone",
+      "clock",
+      "ntp",
+      "sync"
+    ],
+    "related": [
+      "date",
+      "uptime"
+    ],
+    "risk": "Read-only example; setters change system-wide settings.",
+    "source": "man timedatectl"
+  },
+  {
+    "id": "linux:date",
+    "domain": "linux",
+    "kind": "command",
+    "name": "date",
+    "category": "System",
+    "summary": "Display or format the current date and time.",
+    "details": "GNU date accepts format directives after a plus sign. Timezone comes from local configuration or the TZ environment variable.",
+    "usage": "date '+%Y-%m-%d %H:%M:%S %Z'",
+    "arguments": [
+      "%Y — year",
+      "%m — month",
+      "%d — day",
+      "%Z — timezone"
+    ],
+    "keywords": [
+      "date",
+      "time",
+      "format",
+      "current",
+      "clock"
+    ],
+    "related": [
+      "timedatectl",
+      "cal"
+    ],
+    "risk": "Read-only example; setting system time requires care.",
+    "source": "man date"
+  },
+  {
+    "id": "linux:cal",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cal",
+    "category": "System",
+    "summary": "Display a monthly calendar in the terminal.",
+    "details": "Optional utility on some systems, often from util-linux or ncal-related packaging. It defaults to displaying the current month.",
+    "usage": "cal",
+    "arguments": [
+      "no arguments — current month"
+    ],
+    "keywords": [
+      "calendar",
+      "month",
+      "date",
+      "schedule",
+      "terminal"
+    ],
+    "related": [
+      "date",
+      "timedatectl"
+    ],
+    "risk": "Read-only example.",
+    "source": "man cal"
+  },
+  {
+    "id": "linux:lsb_release",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lsb_release",
+    "category": "System",
+    "summary": "Print Linux distribution identification.",
+    "details": "Optional utility commonly available on Ubuntu. If unavailable, inspect /etc/os-release instead.",
+    "usage": "lsb_release -a",
+    "arguments": [
+      "-a — show all available fields"
+    ],
+    "keywords": [
+      "distribution",
+      "version",
+      "linux",
+      "distro",
+      "release",
+      "os",
+      "identify"
+    ],
+    "related": [
+      "uname",
+      "hostnamectl"
+    ],
+    "risk": "Read-only example.",
+    "source": "man lsb_release"
+  },
+  {
+    "id": "linux:lscpu",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lscpu",
+    "category": "System",
+    "summary": "Summarize CPU architecture, topology and capabilities.",
+    "details": "Reports logical processors, cores, architecture, caches and other information where exposed by the kernel.",
+    "usage": "lscpu",
+    "arguments": [
+      "no arguments — CPU overview"
+    ],
+    "keywords": [
+      "cpu",
+      "processor",
+      "cores",
+      "threads",
+      "hardware",
+      "architecture",
+      "inspect"
+    ],
+    "related": [
+      "nproc",
+      "uname",
+      "lshw"
+    ],
+    "risk": "Read-only example.",
+    "source": "man lscpu"
+  },
+  {
+    "id": "linux:nproc",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nproc",
+    "category": "System",
+    "summary": "Print the number of processing units available to the current process.",
+    "details": "Useful when sizing build jobs. The result can differ from physical core count or total installed CPUs due to affinity or container limits.",
+    "usage": "nproc",
+    "arguments": [
+      "no arguments — available processing units"
+    ],
+    "keywords": [
+      "cpu",
+      "cores",
+      "threads",
+      "processors",
+      "count",
+      "build"
+    ],
+    "related": [
+      "lscpu",
+      "make"
+    ],
+    "risk": "Read-only example.",
+    "source": "man nproc"
+  },
+  {
+    "id": "linux:lspci",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lspci",
+    "category": "System",
+    "summary": "List PCI devices such as graphics and network adapters.",
+    "details": "Provided by pciutils. Numeric vendor/device IDs help identify hardware even when descriptions differ.",
+    "usage": "lspci -nn",
+    "arguments": [
+      "-nn — display names and numeric IDs"
+    ],
+    "keywords": [
+      "hardware",
+      "pci",
+      "graphics",
+      "gpu",
+      "network",
+      "device"
+    ],
+    "related": [
+      "lsusb",
+      "lshw",
+      "lscpu"
+    ],
+    "risk": "Read-only example.",
+    "source": "man lspci"
+  },
+  {
+    "id": "linux:lsusb",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lsusb",
+    "category": "System",
+    "summary": "List connected USB devices.",
+    "details": "Provided by usbutils. Shows USB bus/device identifiers and commonly recognized device descriptions.",
+    "usage": "lsusb",
+    "arguments": [
+      "no arguments — device list"
+    ],
+    "keywords": [
+      "usb",
+      "hardware",
+      "devices",
+      "peripheral",
+      "connected"
+    ],
+    "related": [
+      "lspci",
+      "lshw"
+    ],
+    "risk": "Read-only example.",
+    "source": "man lsusb"
+  },
+  {
+    "id": "linux:lshw",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lshw",
+    "category": "System",
+    "summary": "Inspect hardware inventory and configuration.",
+    "details": "Optional hardware inventory utility. It can report additional details with elevated privileges; ordinary output may be incomplete.",
+    "usage": "lshw -short",
+    "arguments": [
+      "-short — summarized hardware tree"
+    ],
+    "keywords": [
+      "hardware",
+      "inventory",
+      "computer",
+      "cpu",
+      "memory",
+      "device"
+    ],
+    "related": [
+      "lscpu",
+      "lspci",
+      "lsusb"
+    ],
+    "risk": "Read-only; detailed output may reveal device identifiers.",
+    "source": "man lshw"
+  },
+  {
+    "id": "linux:lsmod",
+    "domain": "linux",
+    "kind": "command",
+    "name": "lsmod",
+    "category": "System",
+    "summary": "List currently loaded Linux kernel modules.",
+    "details": "Formats kernel module information including usage counts. Built-in kernel components do not necessarily appear.",
+    "usage": "lsmod",
+    "arguments": [
+      "no arguments — list modules"
+    ],
+    "keywords": [
+      "kernel",
+      "module",
+      "driver",
+      "loaded",
+      "hardware"
+    ],
+    "related": [
+      "modinfo",
+      "uname"
+    ],
+    "risk": "Read-only example.",
+    "source": "man lsmod"
+  },
+  {
+    "id": "linux:modinfo",
+    "domain": "linux",
+    "kind": "command",
+    "name": "modinfo",
+    "category": "System",
+    "summary": "Display metadata about a Linux kernel module.",
+    "details": "Shows fields such as filename, license, descriptions and parameters for an installed module. Availability depends on the running kernel's installed modules.",
+    "usage": "modinfo loop",
+    "arguments": [
+      "loop — module name"
+    ],
+    "keywords": [
+      "kernel",
+      "module",
+      "metadata",
+      "driver",
+      "version"
+    ],
+    "related": [
+      "lsmod",
+      "uname"
+    ],
+    "risk": "Read-only example.",
+    "source": "man modinfo"
+  },
+  {
+    "id": "linux:sysctl",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sysctl",
+    "category": "System",
+    "summary": "Inspect kernel runtime parameters.",
+    "details": "Reads the specified parameter from the kernel's sysctl interface. Some keys require privileges or are unavailable on certain kernels.",
+    "usage": "sysctl vm.swappiness",
+    "arguments": [
+      "vm.swappiness — named parameter"
+    ],
+    "keywords": [
+      "kernel",
+      "settings",
+      "tunable",
+      "memory",
+      "swappiness",
+      "configuration"
+    ],
+    "related": [
+      "free",
+      "vmstat"
+    ],
+    "risk": "Read-only query; -w can modify kernel behavior and should be used carefully.",
+    "source": "man sysctl"
+  },
+  {
+    "id": "linux:htop",
+    "domain": "linux",
+    "kind": "command",
+    "name": "htop",
+    "category": "Processes",
+    "summary": "Inspect and interactively monitor running processes.",
+    "details": "Optional interactive process monitor with sorting, filtering and per-process resource display. Press q or F10 to exit.",
+    "usage": "htop",
+    "arguments": [
+      "no arguments — interactive monitor"
+    ],
+    "keywords": [
+      "process",
+      "cpu",
+      "memory",
+      "ram",
+      "resource",
+      "monitor",
+      "task"
+    ],
+    "related": [
+      "top",
+      "ps",
+      "free"
+    ],
+    "risk": "Monitoring is read-only; interactive kill actions can terminate processes.",
+    "source": "man htop"
+  },
+  {
+    "id": "linux:pstree",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pstree",
+    "category": "Processes",
+    "summary": "Display running processes as a parent-child tree.",
+    "details": "Provided by psmisc. Appends PIDs to names and helps visualize which process started another.",
+    "usage": "pstree -p",
+    "arguments": [
+      "-p — show process IDs"
+    ],
+    "keywords": [
+      "process",
+      "parent",
+      "child",
+      "tree",
+      "pid",
+      "task"
+    ],
+    "related": [
+      "ps",
+      "pgrep"
+    ],
+    "risk": "Read-only example.",
+    "source": "man pstree"
+  },
+  {
+    "id": "linux:pidof",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pidof",
+    "category": "Processes",
+    "summary": "Find process IDs by executable name.",
+    "details": "Prints matching PIDs, if any. Unlike pgrep, name matching behavior is designed for executable names.",
+    "usage": "pidof bash",
+    "arguments": [
+      "bash — executable name"
+    ],
+    "keywords": [
+      "process",
+      "pid",
+      "find",
+      "running",
+      "task"
+    ],
+    "related": [
+      "pgrep",
+      "ps"
+    ],
+    "risk": "Read-only example.",
+    "source": "man pidof"
+  },
+  {
+    "id": "linux:pkill",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pkill",
+    "category": "Processes",
+    "summary": "Send a signal to matching processes by name or other criteria.",
+    "details": "Use pgrep with the same selection criteria first to confirm the target PIDs. Default signal is TERM unless configured otherwise.",
+    "usage": "pkill --help",
+    "arguments": [
+      "--help — display selection options"
+    ],
+    "keywords": [
+      "kill",
+      "terminate",
+      "process",
+      "signal",
+      "name",
+      "task"
+    ],
+    "related": [
+      "pgrep",
+      "kill",
+      "pidof"
+    ],
+    "risk": "Help is read-only; actual pkill may stop multiple programs.",
+    "source": "man pkill"
+  },
+  {
+    "id": "linux:nice",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nice",
+    "category": "Processes",
+    "summary": "Start a command with an adjusted scheduling niceness.",
+    "details": "Positive niceness generally gives a CPU-bound process less scheduling priority. Negative adjustments typically require privileges.",
+    "usage": "nice -n 10 sleep 1",
+    "arguments": [
+      "-n 10 — niceness adjustment",
+      "sleep 1 — example command"
+    ],
+    "keywords": [
+      "priority",
+      "cpu",
+      "scheduling",
+      "process",
+      "nice"
+    ],
+    "related": [
+      "renice",
+      "ps",
+      "top"
+    ],
+    "risk": "Runs a brief sample process; niceness is not a CPU usage limit.",
+    "source": "man nice"
+  },
+  {
+    "id": "linux:renice",
+    "domain": "linux",
+    "kind": "command",
+    "name": "renice",
+    "category": "Processes",
+    "summary": "Adjust the niceness of an existing process.",
+    "details": "Use ps to check PID and current niceness before altering a process. Permission rules restrict priority changes by ordinary users.",
+    "usage": "renice --help",
+    "arguments": [
+      "--help — inspect syntax"
+    ],
+    "keywords": [
+      "priority",
+      "cpu",
+      "schedule",
+      "process",
+      "pid"
+    ],
+    "related": [
+      "nice",
+      "ps",
+      "top"
+    ],
+    "risk": "Help is read-only; changing priorities can affect performance.",
+    "source": "man renice"
+  },
+  {
+    "id": "linux:nohup",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nohup",
+    "category": "Processes",
+    "summary": "Run a command with hangup handling suitable for surviving shell disconnects.",
+    "details": "Ignores SIGHUP and redirects terminal-bound standard output unless you redirect it. It is not a substitute for a supervised service or tmux.",
+    "usage": "nohup sleep 60 >/dev/null 2>&1 &",
+    "arguments": [
+      "& — run in background",
+      "> — redirect output",
+      "2>&1 — combine errors"
+    ],
+    "keywords": [
+      "background",
+      "process",
+      "disconnect",
+      "terminal",
+      "task"
+    ],
+    "related": [
+      "jobs",
+      "disown",
+      "tmux"
+    ],
+    "risk": "Starts a brief background sleep; output is discarded in this example.",
+    "source": "man nohup"
+  },
+  {
+    "id": "linux:jobs",
+    "domain": "linux",
+    "kind": "command",
+    "name": "jobs",
+    "category": "Processes",
+    "summary": "List jobs started in the current Bash shell.",
+    "details": "Displays job state and associated process IDs. It does not list all processes in the system or jobs from other shells.",
+    "usage": "jobs -l",
+    "arguments": [
+      "-l — include process IDs"
+    ],
+    "keywords": [
+      "background",
+      "foreground",
+      "jobs",
+      "task",
+      "shell",
+      "process"
+    ],
+    "related": [
+      "fg",
+      "bg",
+      "ps"
+    ],
+    "risk": "Read-only example.",
+    "source": "help jobs"
+  },
+  {
+    "id": "linux:fg",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fg",
+    "category": "Processes",
+    "summary": "Bring a shell job to the foreground.",
+    "details": "Select the desired job number from jobs first. A foreground job receives terminal input and may take control of the prompt.",
+    "usage": "fg %1",
+    "arguments": [
+      "%1 — shell job number one"
+    ],
+    "keywords": [
+      "foreground",
+      "jobs",
+      "resume",
+      "process",
+      "terminal"
+    ],
+    "related": [
+      "jobs",
+      "bg"
+    ],
+    "risk": "Resumes the selected job; verify job number.",
+    "source": "help fg"
+  },
+  {
+    "id": "linux:bg",
+    "domain": "linux",
+    "kind": "command",
+    "name": "bg",
+    "category": "Processes",
+    "summary": "Resume a suspended shell job in the background.",
+    "details": "Use jobs first to identify the target. Programs that need terminal input may stop again when running in the background.",
+    "usage": "bg %1",
+    "arguments": [
+      "%1 — shell job number one"
+    ],
+    "keywords": [
+      "background",
+      "resume",
+      "jobs",
+      "process",
+      "shell"
+    ],
+    "related": [
+      "jobs",
+      "fg"
+    ],
+    "risk": "Resumes a selected job; verify what the job does.",
+    "source": "help bg"
+  },
+  {
+    "id": "linux:disown",
+    "domain": "linux",
+    "kind": "command",
+    "name": "disown",
+    "category": "Processes",
+    "summary": "Remove or mark a job so the shell no longer manages it normally.",
+    "details": "Bash -h marks the job not to receive SIGHUP from the shell. It does not daemonize the process or redirect terminal file descriptors.",
+    "usage": "disown -h %1",
+    "arguments": [
+      "-h — mark job to avoid shell SIGHUP",
+      "%1 — job number"
+    ],
+    "keywords": [
+      "disown",
+      "background",
+      "job",
+      "disconnect",
+      "hangup",
+      "shell"
+    ],
+    "related": [
+      "jobs",
+      "nohup",
+      "tmux"
+    ],
+    "risk": "Changes shell job handling; choose the intended job.",
+    "source": "help disown"
+  },
+  {
+    "id": "linux:watch",
+    "domain": "linux",
+    "kind": "command",
+    "name": "watch",
+    "category": "Processes",
+    "summary": "Repeatedly run a command and display its latest output.",
+    "details": "Refreshes the displayed command output periodically. Press Ctrl+C to stop. Use monitoring commands rather than repeatedly running mutations.",
+    "usage": "watch -n 2 free -h",
+    "arguments": [
+      "-n 2 — refresh interval in seconds"
+    ],
+    "keywords": [
+      "monitor",
+      "repeat",
+      "command",
+      "refresh",
+      "watch",
+      "memory"
+    ],
+    "related": [
+      "free",
+      "top",
+      "timeout"
+    ],
+    "risk": "Repeated execution; the example is read-only.",
+    "source": "man watch"
+  },
+  {
+    "id": "linux:timeout",
+    "domain": "linux",
+    "kind": "command",
+    "name": "timeout",
+    "category": "Processes",
+    "summary": "Run a command with a maximum duration.",
+    "details": "GNU timeout normally sends TERM after the duration. Programs can handle or ignore signals; additional options can impose stronger termination.",
+    "usage": "timeout 5s sleep 30",
+    "arguments": [
+      "5s — duration",
+      "sleep 30 — sample command"
+    ],
+    "keywords": [
+      "timeout",
+      "limit",
+      "duration",
+      "stop",
+      "process",
+      "command"
+    ],
+    "related": [
+      "sleep",
+      "kill"
+    ],
+    "risk": "Terminates the example after the deadline; ensure the target can stop safely.",
+    "source": "man timeout"
+  },
+  {
+    "id": "linux:sleep",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sleep",
+    "category": "Processes",
+    "summary": "Pause for a specified period.",
+    "details": "Useful between operations in scripts. GNU sleep supports suffixes such as s, m, h and d.",
+    "usage": "sleep 2",
+    "arguments": [
+      "2 — seconds"
+    ],
+    "keywords": [
+      "pause",
+      "wait",
+      "delay",
+      "time",
+      "script",
+      "seconds"
+    ],
+    "related": [
+      "timeout",
+      "watch"
+    ],
+    "risk": "No persistent changes; blocks until the delay completes.",
+    "source": "man sleep"
+  },
+  {
+    "id": "linux:time",
+    "domain": "linux",
+    "kind": "command",
+    "name": "time",
+    "category": "Processes",
+    "summary": "Measure how long a command takes.",
+    "details": "The Bash reserved word commonly reports wall-clock, user CPU and system CPU time. The separate /usr/bin/time program has additional options.",
+    "usage": "time sleep 1",
+    "arguments": [
+      "sleep 1 — measured command"
+    ],
+    "keywords": [
+      "benchmark",
+      "elapsed",
+      "time",
+      "runtime",
+      "performance",
+      "measure"
+    ],
+    "related": [
+      "date",
+      "timeout"
+    ],
+    "risk": "Runs the supplied command; the sample only waits.",
+    "source": "help time"
+  },
+  {
+    "id": "linux:pidstat",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pidstat",
+    "category": "Processes",
+    "summary": "Report per-process resource activity at intervals.",
+    "details": "Provided by sysstat. Useful for sampling per-process CPU usage over time instead of a single instantaneous listing.",
+    "usage": "pidstat -u 1 3",
+    "arguments": [
+      "-u — CPU usage",
+      "1 3 — interval and count"
+    ],
+    "keywords": [
+      "process",
+      "cpu",
+      "performance",
+      "resource",
+      "monitor",
+      "pid"
+    ],
+    "related": [
+      "top",
+      "iostat",
+      "vmstat"
+    ],
+    "risk": "Read-only monitoring.",
+    "source": "man pidstat"
+  },
+  {
+    "id": "linux:ssh",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ssh",
+    "category": "Network",
+    "summary": "Connect to a remote system through SSH.",
+    "details": "Use an account and host you are authorized to access. Verify the remote host key through a trusted channel, especially on first connection.",
+    "usage": "ssh user@example.com",
+    "arguments": [
+      "user@example.com — authorized login and host"
+    ],
+    "keywords": [
+      "ssh",
+      "connect",
+      "remote",
+      "server",
+      "terminal",
+      "secure"
+    ],
+    "related": [
+      "scp",
+      "sftp",
+      "ssh-keygen"
+    ],
+    "risk": "The address is illustrative; never bypass unknown host-key verification.",
+    "source": "man ssh"
+  },
+  {
+    "id": "linux:scp",
+    "domain": "linux",
+    "kind": "command",
+    "name": "scp",
+    "category": "Network",
+    "summary": "Copy files to or from an authorized SSH host.",
+    "details": "Modern OpenSSH scp typically uses SFTP under the hood. Specify an authorized host and verify the remote destination to avoid unintended replacement.",
+    "usage": "scp notes.txt user@example.com:~/notes.txt",
+    "arguments": [
+      "notes.txt — source",
+      "user@host:path — remote destination"
+    ],
+    "keywords": [
+      "copy",
+      "transfer",
+      "remote",
+      "server",
+      "ssh",
+      "file"
+    ],
+    "related": [
+      "ssh",
+      "sftp",
+      "rsync"
+    ],
+    "risk": "Transfers data and may overwrite destination files; confirm the recipient.",
+    "source": "man scp"
+  },
+  {
+    "id": "linux:sftp",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sftp",
+    "category": "Network",
+    "summary": "Open an interactive SSH file-transfer session.",
+    "details": "Within the session, ls and pwd inspect the remote directory; lpwd inspects the local one. get and put transfer files.",
+    "usage": "sftp user@example.com",
+    "arguments": [
+      "user@example.com — authorized remote host"
+    ],
+    "keywords": [
+      "sftp",
+      "remote",
+      "transfer",
+      "download",
+      "upload",
+      "files"
+    ],
+    "related": [
+      "ssh",
+      "scp"
+    ],
+    "risk": "Only connect to an authorized host; transfers can overwrite files.",
+    "source": "man sftp"
+  },
+  {
+    "id": "linux:ssh-keygen",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ssh-keygen",
+    "category": "Network",
+    "summary": "Inspect public keys or generate SSH key pairs.",
+    "details": "Prints the fingerprint of an existing public key. To generate a new key, choose a fresh name and protect the private key appropriately.",
+    "usage": "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+    "arguments": [
+      "-l — fingerprint",
+      "-f — key file"
+    ],
+    "keywords": [
+      "ssh",
+      "key",
+      "public",
+      "fingerprint",
+      "identity",
+      "authentication"
+    ],
+    "related": [
+      "ssh",
+      "ssh-add"
+    ],
+    "risk": "Read-only fingerprint example; never share a private key.",
+    "source": "man ssh-keygen"
+  },
+  {
+    "id": "linux:ssh-add",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ssh-add",
+    "category": "Network",
+    "summary": "Manage keys held by an SSH authentication agent.",
+    "details": "Lists fingerprints of identities already held by the running agent. An active SSH_AUTH_SOCK is needed.",
+    "usage": "ssh-add -l",
+    "arguments": [
+      "-l — list identities"
+    ],
+    "keywords": [
+      "ssh",
+      "agent",
+      "key",
+      "identity",
+      "fingerprint",
+      "authentication"
+    ],
+    "related": [
+      "ssh",
+      "ssh-keygen"
+    ],
+    "risk": "Read-only example; other forms can load or remove credentials.",
+    "source": "man ssh-add"
+  },
+  {
+    "id": "linux:dig",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dig",
+    "category": "Network",
+    "summary": "Query DNS records for a domain.",
+    "details": "Usually provided by dnsutils or bind utilities. Query an explicit record type; use the configured resolver by default.",
+    "usage": "dig example.com A",
+    "arguments": [
+      "example.com — illustrative domain",
+      "A — IPv4 address records"
+    ],
+    "keywords": [
+      "dns",
+      "domain",
+      "lookup",
+      "host",
+      "resolve",
+      "network"
+    ],
+    "related": [
+      "host",
+      "nslookup",
+      "getent"
+    ],
+    "risk": "Makes a DNS request and reveals the queried name to a resolver.",
+    "source": "man dig"
+  },
+  {
+    "id": "linux:host",
+    "domain": "linux",
+    "kind": "command",
+    "name": "host",
+    "category": "Network",
+    "summary": "Perform a straightforward DNS lookup.",
+    "details": "Prints address and other relevant DNS records. Can also perform reverse lookups on an IP address using DNS.",
+    "usage": "host example.com",
+    "arguments": [
+      "example.com — illustrative domain"
+    ],
+    "keywords": [
+      "dns",
+      "lookup",
+      "host",
+      "domain",
+      "address",
+      "resolve"
+    ],
+    "related": [
+      "dig",
+      "nslookup"
+    ],
+    "risk": "Makes a DNS request.",
+    "source": "man host"
+  },
+  {
+    "id": "linux:nslookup",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nslookup",
+    "category": "Network",
+    "summary": "Query DNS using an interactive or command-line client.",
+    "details": "Use an explicit server argument when intentionally comparing resolver answers. DNS records do not establish that a service is reachable.",
+    "usage": "nslookup example.com",
+    "arguments": [
+      "example.com — illustrative domain"
+    ],
+    "keywords": [
+      "dns",
+      "domain",
+      "resolve",
+      "address",
+      "query"
+    ],
+    "related": [
+      "dig",
+      "host"
+    ],
+    "risk": "Makes a DNS request.",
+    "source": "man nslookup"
+  },
+  {
+    "id": "linux:traceroute",
+    "domain": "linux",
+    "kind": "command",
+    "name": "traceroute",
+    "category": "Network",
+    "summary": "Display the network route toward a destination.",
+    "details": "Optional utility. Sends probes with increasing hop limits; some routers do not answer, so gaps are normal.",
+    "usage": "traceroute -n example.com",
+    "arguments": [
+      "-n — avoid reverse DNS lookups",
+      "example.com — example destination"
+    ],
+    "keywords": [
+      "route",
+      "hops",
+      "network",
+      "latency",
+      "path",
+      "trace"
+    ],
+    "related": [
+      "ping",
+      "ip",
+      "mtr"
+    ],
+    "risk": "Sends network probes; troubleshoot only authorized destinations.",
+    "source": "man traceroute"
+  },
+  {
+    "id": "linux:mtr",
+    "domain": "linux",
+    "kind": "command",
+    "name": "mtr",
+    "category": "Network",
+    "summary": "Monitor route hops and network latency over repeated probes.",
+    "details": "Optional utility combining traceroute-style hop discovery with repeated measurements. Apparent loss at an intermediate hop can reflect rate-limited replies rather than forwarding loss.",
+    "usage": "mtr -r -c 5 example.com",
+    "arguments": [
+      "-r — report mode",
+      "-c 5 — five cycles"
+    ],
+    "keywords": [
+      "network",
+      "route",
+      "hops",
+      "latency",
+      "packet",
+      "loss"
+    ],
+    "related": [
+      "traceroute",
+      "ping"
+    ],
+    "risk": "Sends a small number of probes; only use an authorized destination.",
+    "source": "man mtr"
+  },
+  {
+    "id": "linux:nmcli",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nmcli",
+    "category": "Network",
+    "summary": "Inspect NetworkManager network status and connections.",
+    "details": "Displays NetworkManager-managed devices and connection state. Available on many desktop Linux distributions.",
+    "usage": "nmcli device status",
+    "arguments": [
+      "device status — list device status"
+    ],
+    "keywords": [
+      "network",
+      "wifi",
+      "connection",
+      "device",
+      "interface",
+      "manager"
+    ],
+    "related": [
+      "ip",
+      "hostnamectl"
+    ],
+    "risk": "Read-only status example; connection-changing commands can interrupt networking.",
+    "source": "man nmcli"
+  },
+  {
+    "id": "linux:ethtool",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ethtool",
+    "category": "Network",
+    "summary": "Inspect wired Ethernet device information.",
+    "details": "Reports supported and current link speed, duplex and other settings for an Ethernet interface where available. Replace eth0 with the name shown by ip link.",
+    "usage": "ethtool eth0",
+    "arguments": [
+      "eth0 — example local interface"
+    ],
+    "keywords": [
+      "ethernet",
+      "network",
+      "link",
+      "interface",
+      "speed",
+      "hardware"
+    ],
+    "related": [
+      "ip",
+      "nmcli"
+    ],
+    "risk": "Read-only query; changing settings can interrupt connectivity.",
+    "source": "man ethtool"
+  },
+  {
+    "id": "linux:ufw",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ufw",
+    "category": "Network",
+    "summary": "Inspect Ubuntu-style uncomplicated firewall configuration.",
+    "details": "Displays rules and state if UFW is installed and the caller has permission. Check status before changing firewall rules, especially over SSH.",
+    "usage": "ufw status verbose",
+    "arguments": [
+      "status verbose — detailed status"
+    ],
+    "keywords": [
+      "firewall",
+      "rules",
+      "network",
+      "security",
+      "ubuntu"
+    ],
+    "related": [
+      "ss",
+      "ip"
+    ],
+    "risk": "Read-only query; firewall changes can cut off network access.",
+    "source": "man ufw"
+  },
+  {
+    "id": "linux:firewall-cmd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "firewall-cmd",
+    "category": "Network",
+    "summary": "Inspect firewalld's active network zones.",
+    "details": "Common on Fedora and related distributions. Shows active zones and associated interfaces or sources when firewalld is running.",
+    "usage": "firewall-cmd --get-active-zones",
+    "arguments": [
+      "--get-active-zones — list active zones"
+    ],
+    "keywords": [
+      "firewall",
+      "fedora",
+      "zones",
+      "security",
+      "network"
+    ],
+    "related": [
+      "ufw",
+      "ip",
+      "ss"
+    ],
+    "risk": "Read-only query; rule changes may interrupt connections.",
+    "source": "man firewall-cmd"
+  },
+  {
+    "id": "linux:apt-cache",
+    "domain": "linux",
+    "kind": "command",
+    "name": "apt-cache",
+    "category": "Packages",
+    "summary": "Search or inspect Debian/Ubuntu package metadata.",
+    "details": "Shows installed and candidate versions and configured package origins. Local indexes may be out of date until refreshed.",
+    "usage": "apt-cache policy postgresql",
+    "arguments": [
+      "policy — package version/origin information",
+      "postgresql — package name"
+    ],
+    "keywords": [
+      "apt",
+      "package",
+      "version",
+      "repository",
+      "candidate",
+      "ubuntu"
+    ],
+    "related": [
+      "apt",
+      "dpkg",
+      "dpkg-query"
+    ],
+    "risk": "Read-only example.",
+    "source": "man apt-cache"
+  },
+  {
+    "id": "linux:dpkg-query",
+    "domain": "linux",
+    "kind": "command",
+    "name": "dpkg-query",
+    "category": "Packages",
+    "summary": "Query installed Debian package metadata.",
+    "details": "Uses Debian's package status database. Choose output fields for reliable script-friendly results.",
+    "usage": "dpkg-query -W -f='${Package} ${Version}\\n' bash",
+    "arguments": [
+      "-W — show package",
+      "-f — output format"
+    ],
+    "keywords": [
+      "package",
+      "installed",
+      "version",
+      "debian",
+      "ubuntu",
+      "inventory",
+      "list"
+    ],
+    "related": [
+      "dpkg",
+      "apt-cache"
+    ],
+    "risk": "Read-only example.",
+    "source": "man dpkg-query"
+  },
+  {
+    "id": "linux:rpm",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rpm",
+    "category": "Packages",
+    "summary": "Query or manage RPM-format packages.",
+    "details": "Queries the installed bash package on Fedora or other RPM-based distributions. Other RPM modes install and remove packages.",
+    "usage": "rpm -q bash",
+    "arguments": [
+      "-q — query installed package"
+    ],
+    "keywords": [
+      "rpm",
+      "fedora",
+      "package",
+      "installed",
+      "version"
+    ],
+    "related": [
+      "dnf",
+      "rpm-ostree"
+    ],
+    "risk": "Read-only query example.",
+    "source": "man rpm"
+  },
+  {
+    "id": "linux:rpm-ostree",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rpm-ostree",
+    "category": "Packages",
+    "summary": "Inspect an image-based Fedora Atomic system deployment.",
+    "details": "Shows current and staged deployments on systems managed by rpm-ostree. On conventional Fedora installations use dnf/rpm instead.",
+    "usage": "rpm-ostree status",
+    "arguments": [
+      "status — deployment list"
+    ],
+    "keywords": [
+      "fedora",
+      "atomic",
+      "silverblue",
+      "deployment",
+      "package",
+      "update"
+    ],
+    "related": [
+      "rpm",
+      "dnf"
+    ],
+    "risk": "Read-only example; changes may require a reboot.",
+    "source": "man rpm-ostree"
+  },
+  {
+    "id": "linux:flatpak",
+    "domain": "linux",
+    "kind": "command",
+    "name": "flatpak",
+    "category": "Packages",
+    "summary": "List Flatpak applications and runtimes.",
+    "details": "Shows installed Flatpak applications, independent of traditional distro packages. Use flatpak remotes to inspect configured software sources.",
+    "usage": "flatpak list --app",
+    "arguments": [
+      "list — list installations",
+      "--app — application entries"
+    ],
+    "keywords": [
+      "flatpak",
+      "apps",
+      "software",
+      "installed",
+      "package"
+    ],
+    "related": [
+      "apt",
+      "dnf"
+    ],
+    "risk": "Read-only example.",
+    "source": "man flatpak"
+  },
+  {
+    "id": "linux:snap",
+    "domain": "linux",
+    "kind": "command",
+    "name": "snap",
+    "category": "Packages",
+    "summary": "List installed Snap packages.",
+    "details": "Shows installed snaps and revisions if snapd is available. This is different from listing apt or Flatpak packages.",
+    "usage": "snap list",
+    "arguments": [
+      "list — installed packages"
+    ],
+    "keywords": [
+      "snap",
+      "apps",
+      "package",
+      "installed",
+      "ubuntu"
+    ],
+    "related": [
+      "flatpak",
+      "apt"
+    ],
+    "risk": "Read-only example.",
+    "source": "man snap"
+  },
+  {
+    "id": "linux:unzip",
+    "domain": "linux",
+    "kind": "command",
+    "name": "unzip",
+    "category": "Archives",
+    "summary": "Inspect or extract ZIP archives.",
+    "details": "List archive entries before extracting into a deliberately chosen directory. Archive filenames can be unsafe or unexpectedly collide with local files.",
+    "usage": "unzip -l archive.zip",
+    "arguments": [
+      "-l — list archive contents"
+    ],
+    "keywords": [
+      "zip",
+      "archive",
+      "extract",
+      "list",
+      "compressed"
+    ],
+    "related": [
+      "zip",
+      "tar"
+    ],
+    "risk": "Listing is read-only; extraction may overwrite files or use substantial disk space.",
+    "source": "man unzip"
+  },
+  {
+    "id": "linux:zip",
+    "domain": "linux",
+    "kind": "command",
+    "name": "zip",
+    "category": "Archives",
+    "summary": "Create or update a ZIP archive.",
+    "details": "Recursively archives the named directory. Updating an existing archive can replace entries; check its contents and exclude sensitive files as needed.",
+    "usage": "zip -r project.zip project/",
+    "arguments": [
+      "-r — recurse into directory",
+      "project.zip — destination"
+    ],
+    "keywords": [
+      "zip",
+      "archive",
+      "compress",
+      "backup",
+      "directory"
+    ],
+    "related": [
+      "unzip",
+      "tar"
+    ],
+    "risk": "Creates or updates an output archive; avoid exposing secrets.",
+    "source": "man zip"
+  },
+  {
+    "id": "linux:xz",
+    "domain": "linux",
+    "kind": "command",
+    "name": "xz",
+    "category": "Archives",
+    "summary": "Compress or decompress files using the XZ format.",
+    "details": "Compresses notes.txt to notes.txt.xz and retains the original with -k. Compression level affects time and memory.",
+    "usage": "xz -k notes.txt",
+    "arguments": [
+      "-k — keep original file"
+    ],
+    "keywords": [
+      "compress",
+      "xz",
+      "archive",
+      "decompress",
+      "file"
+    ],
+    "related": [
+      "gzip",
+      "bzip2",
+      "zstd"
+    ],
+    "risk": "Writes a compressed file; without -k normal operation can remove the source.",
+    "source": "man xz"
+  },
+  {
+    "id": "linux:bzip2",
+    "domain": "linux",
+    "kind": "command",
+    "name": "bzip2",
+    "category": "Archives",
+    "summary": "Compress files using bzip2.",
+    "details": "Produces a .bz2 file with -k retaining the input. Use -d to decompress.",
+    "usage": "bzip2 -k notes.txt",
+    "arguments": [
+      "-k — keep input"
+    ],
+    "keywords": [
+      "compress",
+      "bzip2",
+      "decompress",
+      "archive"
+    ],
+    "related": [
+      "gzip",
+      "xz",
+      "zstd"
+    ],
+    "risk": "Writes a compressed file; check available storage.",
+    "source": "man bzip2"
+  },
+  {
+    "id": "linux:zstd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "zstd",
+    "category": "Archives",
+    "summary": "Compress files using Zstandard.",
+    "details": "Optional utility. -k explicitly preserves the source; compression speed and ratio depend on settings.",
+    "usage": "zstd -k notes.txt",
+    "arguments": [
+      "-k — retain source"
+    ],
+    "keywords": [
+      "compress",
+      "zstd",
+      "zstandard",
+      "archive",
+      "decompress"
+    ],
+    "related": [
+      "gzip",
+      "xz"
+    ],
+    "risk": "Writes a compressed file; verify destination names.",
+    "source": "man zstd"
+  },
+  {
+    "id": "linux:useradd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "useradd",
+    "category": "Administration",
+    "summary": "Create a system user account.",
+    "details": "Low-level account creation tool. On Debian/Ubuntu, adduser is often a friendlier wrapper. Plan home directory, login shell and membership intentionally.",
+    "usage": "useradd --help",
+    "arguments": [
+      "--help — inspect options"
+    ],
+    "keywords": [
+      "create",
+      "add",
+      "user",
+      "account",
+      "home",
+      "administration"
+    ],
+    "related": [
+      "adduser",
+      "usermod",
+      "getent"
+    ],
+    "risk": "Help is read-only; real changes affect system accounts.",
+    "source": "man useradd"
+  },
+  {
+    "id": "linux:adduser",
+    "domain": "linux",
+    "kind": "command",
+    "name": "adduser",
+    "category": "Administration",
+    "summary": "Create a user with the distribution's higher-level account helper.",
+    "details": "On Debian/Ubuntu it provides policy-aware defaults for user creation. Other distributions may use a different implementation or symlink.",
+    "usage": "adduser --help",
+    "arguments": [
+      "--help — display local syntax"
+    ],
+    "keywords": [
+      "add",
+      "user",
+      "account",
+      "create",
+      "ubuntu",
+      "administration"
+    ],
+    "related": [
+      "useradd",
+      "usermod",
+      "id"
+    ],
+    "risk": "Help is read-only; creating users changes system configuration.",
+    "source": "man adduser"
+  },
+  {
+    "id": "linux:usermod",
+    "domain": "linux",
+    "kind": "command",
+    "name": "usermod",
+    "category": "Administration",
+    "summary": "Modify properties of an existing user account.",
+    "details": "One common administrative operation is supplementary group membership. Preserve existing groups when adding membership and use getent/id to inspect the account before changes.",
+    "usage": "usermod --help",
+    "arguments": [
+      "--help — inspect options"
+    ],
+    "keywords": [
+      "user",
+      "modify",
+      "group",
+      "membership",
+      "account",
+      "administration"
+    ],
+    "related": [
+      "id",
+      "groups",
+      "getent"
+    ],
+    "risk": "Help is read-only; account changes can grant access or disrupt login.",
+    "source": "man usermod"
+  },
+  {
+    "id": "linux:groupadd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "groupadd",
+    "category": "Administration",
+    "summary": "Create a new system group.",
+    "details": "Inspect existing groups with getent group before creation. Group memberships are a separate operation.",
+    "usage": "groupadd --help",
+    "arguments": [
+      "--help — inspect options"
+    ],
+    "keywords": [
+      "group",
+      "create",
+      "permissions",
+      "user",
+      "administration"
+    ],
+    "related": [
+      "getent",
+      "groups",
+      "usermod"
+    ],
+    "risk": "Help is read-only; group creation changes system accounts.",
+    "source": "man groupadd"
+  },
+  {
+    "id": "linux:passwd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "passwd",
+    "category": "Administration",
+    "summary": "Manage account passwords or inspect password status.",
+    "details": "Status mode reports password status and aging information for the current user where supported. The normal command without -S prompts for a new password.",
+    "usage": "passwd -S",
+    "arguments": [
+      "-S — password status"
+    ],
+    "keywords": [
+      "password",
+      "account",
+      "status",
+      "user",
+      "authentication"
+    ],
+    "related": [
+      "id",
+      "getent"
+    ],
+    "risk": "Read-only status example; never reveal or log actual passwords.",
+    "source": "man passwd"
+  },
+  {
+    "id": "linux:sudo",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sudo",
+    "category": "Administration",
+    "summary": "Run a command with privileges allowed by local policy.",
+    "details": "Lists commands the current user is permitted to execute through sudo. It may prompt for authentication; avoid unnecessary privilege during normal development.",
+    "usage": "sudo -l",
+    "arguments": [
+      "-l — list permitted commands"
+    ],
+    "keywords": [
+      "sudo",
+      "root",
+      "permissions",
+      "privilege",
+      "administration"
+    ],
+    "related": [
+      "id",
+      "whoami"
+    ],
+    "risk": "Policy query may prompt for a password; elevated commands can affect the whole system.",
+    "source": "man sudo"
+  },
+  {
+    "id": "linux:crontab",
+    "domain": "linux",
+    "kind": "command",
+    "name": "crontab",
+    "category": "Administration",
+    "summary": "Inspect or manage scheduled cron jobs for a user.",
+    "details": "Lists the current user's installed crontab, if any. The -e form opens the editor; cron environment differs from an interactive shell.",
+    "usage": "crontab -l",
+    "arguments": [
+      "-l — list entries"
+    ],
+    "keywords": [
+      "cron",
+      "schedule",
+      "recurring",
+      "automation",
+      "job"
+    ],
+    "related": [
+      "systemctl",
+      "date"
+    ],
+    "risk": "Read-only example; installed jobs run automatically.",
+    "source": "man crontab"
+  },
+  {
+    "id": "linux:git",
+    "domain": "linux",
+    "kind": "command",
+    "name": "git",
+    "category": "Development",
+    "summary": "Inspect and manage version-controlled source code.",
+    "details": "Shows branch state and changed/untracked paths. Run inside the intended repository; use git diff to review changes before commits or pulls.",
+    "usage": "git status --short --branch",
+    "arguments": [
+      "status — worktree state",
+      "--short — concise",
+      "--branch — branch details"
+    ],
+    "keywords": [
+      "git",
+      "version",
+      "control",
+      "repository",
+      "source",
+      "changes",
+      "branch",
+      "status"
+    ],
+    "related": [
+      "diff",
+      "make"
+    ],
+    "risk": "Read-only example; other Git operations can rewrite or discard work.",
+    "source": "man git"
+  },
+  {
+    "id": "linux:make",
+    "domain": "linux",
+    "kind": "command",
+    "name": "make",
+    "category": "Development",
+    "summary": "Build project targets described in a Makefile.",
+    "details": "GNU make -n normally prints recipes that would run rather than executing them. Some recursive make recipes and makefile evaluation can still execute code.",
+    "usage": "make -n",
+    "arguments": [
+      "-n — print recipes",
+      "default target — first configured target"
+    ],
+    "keywords": [
+      "build",
+      "compile",
+      "makefile",
+      "project",
+      "target"
+    ],
+    "related": [
+      "gcc",
+      "cmake",
+      "ninja"
+    ],
+    "risk": "Use only with a trusted Makefile; dry-run is not a security sandbox.",
+    "source": "man make"
+  },
+  {
+    "id": "linux:cmake",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cmake",
+    "category": "Development",
+    "summary": "Configure or build a CMake project.",
+    "details": "Configures a project in a separate build directory. Run cmake --build build to compile once configuration succeeds.",
+    "usage": "cmake -S . -B build",
+    "arguments": [
+      "-S . — source directory",
+      "-B build — build directory"
+    ],
+    "keywords": [
+      "cmake",
+      "build",
+      "configure",
+      "project",
+      "c",
+      "cpp"
+    ],
+    "related": [
+      "make",
+      "ninja",
+      "gcc"
+    ],
+    "risk": "Writes build files and executes project configuration code; use trusted projects.",
+    "source": "man cmake"
+  },
+  {
+    "id": "linux:ninja",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ninja",
+    "category": "Development",
+    "summary": "Run Ninja build targets from a generated build file.",
+    "details": "Prints commands for the build directory without normal compilation. CMake can generate Ninja build files.",
+    "usage": "ninja -C build -n",
+    "arguments": [
+      "-C build — working directory",
+      "-n — dry-run"
+    ],
+    "keywords": [
+      "ninja",
+      "build",
+      "compile",
+      "project",
+      "targets"
+    ],
+    "related": [
+      "cmake",
+      "make"
+    ],
+    "risk": "Intended dry-run; use only trusted build definitions.",
+    "source": "man ninja"
+  },
+  {
+    "id": "linux:gcc",
+    "domain": "linux",
+    "kind": "command",
+    "name": "gcc",
+    "category": "Development",
+    "summary": "Compile C source code using GCC.",
+    "details": "Creates an executable from a C source file. Warnings help identify code problems but do not guarantee correctness.",
+    "usage": "gcc -Wall -Wextra -o hello hello.c",
+    "arguments": [
+      "-Wall -Wextra — common warnings",
+      "-o hello — output"
+    ],
+    "keywords": [
+      "gcc",
+      "c",
+      "compiler",
+      "build",
+      "source",
+      "executable"
+    ],
+    "related": [
+      "g++",
+      "clang",
+      "make"
+    ],
+    "risk": "Writes the output file; compilation does not launch the program.",
+    "source": "man gcc"
+  },
+  {
+    "id": "linux:g++",
+    "domain": "linux",
+    "kind": "command",
+    "name": "g++",
+    "category": "Development",
+    "summary": "Compile C++ source using GNU C++.",
+    "details": "Select a language standard appropriate to the project. g++ automatically links the C++ standard library in ordinary executable builds.",
+    "usage": "g++ -std=c++17 -Wall -Wextra -o hello hello.cpp",
+    "arguments": [
+      "-std=c++17 — language version",
+      "-o hello — output"
+    ],
+    "keywords": [
+      "cpp",
+      "c++",
+      "compile",
+      "build",
+      "compiler",
+      "source"
+    ],
+    "related": [
+      "gcc",
+      "clang++",
+      "cmake"
+    ],
+    "risk": "Writes an executable; use a trusted source and output path.",
+    "source": "man g++"
+  },
+  {
+    "id": "linux:clang",
+    "domain": "linux",
+    "kind": "command",
+    "name": "clang",
+    "category": "Development",
+    "summary": "Compile C code using the LLVM Clang compiler.",
+    "details": "Clang provides a GCC-like driver for common tasks. Use clang++ for C++ projects.",
+    "usage": "clang -Wall -Wextra -o hello hello.c",
+    "arguments": [
+      "-Wall -Wextra — warnings",
+      "-o hello — output"
+    ],
+    "keywords": [
+      "clang",
+      "llvm",
+      "compiler",
+      "c",
+      "build",
+      "executable"
+    ],
+    "related": [
+      "gcc",
+      "clang++",
+      "make"
+    ],
+    "risk": "Writes an executable; does not launch it.",
+    "source": "man clang"
+  },
+  {
+    "id": "linux:clang++",
+    "domain": "linux",
+    "kind": "command",
+    "name": "clang++",
+    "category": "Development",
+    "summary": "Compile C++ code using the LLVM Clang driver.",
+    "details": "Select a supported language standard and linker configuration. Clang++ links the C++ library in ordinary builds.",
+    "usage": "clang++ -std=c++17 -Wall -o hello hello.cpp",
+    "arguments": [
+      "-std=c++17 — language standard",
+      "-o hello — output"
+    ],
+    "keywords": [
+      "clang",
+      "cpp",
+      "c++",
+      "compile",
+      "llvm",
+      "build"
+    ],
+    "related": [
+      "g++",
+      "clang",
+      "cmake"
+    ],
+    "risk": "Writes an executable; check destination.",
+    "source": "man clang++"
+  },
+  {
+    "id": "linux:gdb",
+    "domain": "linux",
+    "kind": "command",
+    "name": "gdb",
+    "category": "Development",
+    "summary": "Debug a program interactively using GNU Debugger.",
+    "details": "Load an executable compiled with debug information for better source-level inspection. Use break main, run, next and quit inside GDB as appropriate.",
+    "usage": "gdb ./hello",
+    "arguments": [
+      "./hello — executable to inspect"
+    ],
+    "keywords": [
+      "debug",
+      "breakpoint",
+      "stack",
+      "inspect",
+      "program",
+      "c",
+      "cpp"
+    ],
+    "related": [
+      "gcc",
+      "strace",
+      "ltrace"
+    ],
+    "risk": "Loading is not running; the run command executes the selected program.",
+    "source": "man gdb"
+  },
+  {
+    "id": "linux:strace",
+    "domain": "linux",
+    "kind": "command",
+    "name": "strace",
+    "category": "Development",
+    "summary": "Trace a program's Linux system calls and signals.",
+    "details": "Restricts the trace to file-open-related system calls while running an example command. Useful for diagnosing missing files and permission errors.",
+    "usage": "strace -e trace=openat ls .",
+    "arguments": [
+      "-e trace=openat — syscall filter",
+      "ls . — observed command"
+    ],
+    "keywords": [
+      "trace",
+      "system",
+      "calls",
+      "debug",
+      "file",
+      "process"
+    ],
+    "related": [
+      "ltrace",
+      "gdb",
+      "lsof"
+    ],
+    "risk": "Runs the supplied command; traces can expose sensitive paths or data.",
+    "source": "man strace"
+  },
+  {
+    "id": "linux:ltrace",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ltrace",
+    "category": "Development",
+    "summary": "Trace dynamic library calls from a command.",
+    "details": "Optional tracing utility; summarizes intercepted library calls in count mode. Compatibility depends on executable linking and platform.",
+    "usage": "ltrace -c ls .",
+    "arguments": [
+      "-c — count/summarize calls"
+    ],
+    "keywords": [
+      "trace",
+      "library",
+      "function",
+      "debug",
+      "process"
+    ],
+    "related": [
+      "strace",
+      "gdb"
+    ],
+    "risk": "Runs the supplied command; trace contents may reveal private values.",
+    "source": "man ltrace"
+  },
+  {
+    "id": "linux:ldd",
+    "domain": "linux",
+    "kind": "command",
+    "name": "ldd",
+    "category": "Development",
+    "summary": "Inspect shared library dependencies of a trusted executable.",
+    "details": "Shows dynamic library dependencies and their resolved locations. For an untrusted executable, prefer a static inspection method such as readelf -d instead.",
+    "usage": "ldd /bin/ls",
+    "arguments": [
+      "/bin/ls — trusted local executable"
+    ],
+    "keywords": [
+      "library",
+      "shared",
+      "dependency",
+      "binary",
+      "link"
+    ],
+    "related": [
+      "readelf",
+      "file",
+      "nm"
+    ],
+    "risk": "Never use ldd on an untrusted executable; some implementations may execute code.",
+    "source": "man ldd"
+  },
+  {
+    "id": "linux:readelf",
+    "domain": "linux",
+    "kind": "command",
+    "name": "readelf",
+    "category": "Development",
+    "summary": "Inspect ELF object file headers and sections without launching it.",
+    "details": "Part of GNU binutils. Use -d for the dynamic section or -s for symbols; this example prints the ELF header.",
+    "usage": "readelf -h /bin/ls",
+    "arguments": [
+      "-h — ELF header"
+    ],
+    "keywords": [
+      "elf",
+      "binary",
+      "header",
+      "executable",
+      "inspect",
+      "library"
+    ],
+    "related": [
+      "ldd",
+      "nm",
+      "file"
+    ],
+    "risk": "Read-only static inspection.",
+    "source": "man readelf"
+  },
+  {
+    "id": "linux:nm",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nm",
+    "category": "Development",
+    "summary": "List symbols from an object file or executable.",
+    "details": "Displays dynamic symbols for a binary with applicable symbol information. Stripped binaries may provide limited output.",
+    "usage": "nm -D /bin/ls",
+    "arguments": [
+      "-D — dynamic symbols"
+    ],
+    "keywords": [
+      "symbol",
+      "binary",
+      "elf",
+      "library",
+      "inspect",
+      "link"
+    ],
+    "related": [
+      "readelf",
+      "ldd"
+    ],
+    "risk": "Read-only example.",
+    "source": "man nm"
+  },
+  {
+    "id": "linux:go",
+    "domain": "linux",
+    "kind": "command",
+    "name": "go",
+    "category": "Development",
+    "summary": "Build and test Go modules and packages.",
+    "details": "Run from a module root to test the module's packages. Use go build -o build/app ./cmd/app when the executable lives under cmd/app.",
+    "usage": "go test ./...",
+    "arguments": [
+      "test — run Go tests",
+      "./... — recursive package pattern"
+    ],
+    "keywords": [
+      "go",
+      "golang",
+      "build",
+      "compile",
+      "test",
+      "module"
+    ],
+    "related": [
+      "git",
+      "make"
+    ],
+    "risk": "Executes test code; run only in a trusted repository.",
+    "source": "go help"
+  },
+  {
+    "id": "linux:python3",
+    "domain": "linux",
+    "kind": "command",
+    "name": "python3",
+    "category": "Development",
+    "summary": "Run Python scripts and modules.",
+    "details": "Checks the installed Python 3 interpreter. Use python3 -m venv .venv to create an isolated project environment when needed.",
+    "usage": "python3 --version",
+    "arguments": [
+      "--version — interpreter version"
+    ],
+    "keywords": [
+      "python",
+      "interpreter",
+      "script",
+      "version",
+      "programming"
+    ],
+    "related": [
+      "pip",
+      "git"
+    ],
+    "risk": "Version query is read-only; running scripts executes code.",
+    "source": "python3 --help"
+  },
+  {
+    "id": "linux:pip",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pip",
+    "category": "Development",
+    "summary": "Inspect or install Python package dependencies.",
+    "details": "Invoking pip through python3 ensures it targets the selected interpreter. Use a project virtual environment rather than changing the distro-managed Python installation.",
+    "usage": "python3 -m pip list",
+    "arguments": [
+      "list — installed packages"
+    ],
+    "keywords": [
+      "python",
+      "package",
+      "pip",
+      "dependency",
+      "installed",
+      "version"
+    ],
+    "related": [
+      "python3"
+    ],
+    "risk": "Read-only list; installation executes package build/install logic.",
+    "source": "python3 -m pip help"
+  },
+  {
+    "id": "linux:cargo",
+    "domain": "linux",
+    "kind": "command",
+    "name": "cargo",
+    "category": "Development",
+    "summary": "Build, check and test Rust projects.",
+    "details": "Checks a Rust crate without producing its final linked executable. Build scripts or procedural macros can execute during the check.",
+    "usage": "cargo check",
+    "arguments": [
+      "check — type-check and compile metadata"
+    ],
+    "keywords": [
+      "rust",
+      "cargo",
+      "build",
+      "compile",
+      "check",
+      "project"
+    ],
+    "related": [
+      "rustc",
+      "git"
+    ],
+    "risk": "Run only in a trusted Rust project.",
+    "source": "man cargo"
+  },
+  {
+    "id": "linux:rustc",
+    "domain": "linux",
+    "kind": "command",
+    "name": "rustc",
+    "category": "Development",
+    "summary": "Inspect or invoke the Rust compiler.",
+    "details": "Rust compiler version query. Cargo normally drives rustc for multi-file projects, dependencies and builds.",
+    "usage": "rustc --version",
+    "arguments": [
+      "--version — compiler version"
+    ],
+    "keywords": [
+      "rust",
+      "compiler",
+      "version",
+      "build",
+      "source"
+    ],
+    "related": [
+      "cargo"
+    ],
+    "risk": "Read-only version query.",
+    "source": "man rustc"
+  },
+  {
+    "id": "linux:history",
+    "domain": "linux",
+    "kind": "command",
+    "name": "history",
+    "category": "Shell",
+    "summary": "Display recently recorded commands in the current Bash session.",
+    "details": "Shows the last ten available history entries. The saved history can differ from this shell's in-memory list.",
+    "usage": "history 10",
+    "arguments": [
+      "10 — number of recent entries"
+    ],
+    "keywords": [
+      "history",
+      "previous",
+      "command",
+      "shell",
+      "list"
+    ],
+    "related": [
+      "fc",
+      "bash"
+    ],
+    "risk": "Read-only example; command history may contain passwords or private paths.",
+    "source": "help history"
+  },
+  {
+    "id": "linux:fc",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fc",
+    "category": "Shell",
+    "summary": "Review or repeat commands from shell history.",
+    "details": "Lists up to the last ten relevant history entries without editing or executing them. Other forms can rerun command history.",
+    "usage": "fc -l -10",
+    "arguments": [
+      "-l — list",
+      "-10 — start ten events back"
+    ],
+    "keywords": [
+      "history",
+      "shell",
+      "list",
+      "previous",
+      "command"
+    ],
+    "related": [
+      "history"
+    ],
+    "risk": "Listing is read-only; non-list modes can execute previous commands.",
+    "source": "help fc"
+  },
+  {
+    "id": "linux:alias",
+    "domain": "linux",
+    "kind": "command",
+    "name": "alias",
+    "category": "Shell",
+    "summary": "Define or inspect a Bash command shortcut.",
+    "details": "Aliases expand in interactive Bash before command execution. This definition applies to the current shell unless saved through startup configuration or AliasForge.",
+    "usage": "alias ll='ls -lah'",
+    "arguments": [
+      "ll — alias name",
+      "ls -lah — replacement text"
+    ],
+    "keywords": [
+      "alias",
+      "shortcut",
+      "bash",
+      "command",
+      "create",
+      "shell",
+      "list"
+    ],
+    "related": [
+      "unalias",
+      "type"
+    ],
+    "risk": "Changes the shell's aliases; unrelated definitions may be shadowed.",
+    "source": "help alias"
+  },
+  {
+    "id": "linux:unalias",
+    "domain": "linux",
+    "kind": "command",
+    "name": "unalias",
+    "category": "Shell",
+    "summary": "Remove a Bash alias from the current shell.",
+    "details": "Removes the specified alias if it exists. To see aliases first, run alias with no arguments.",
+    "usage": "unalias ll",
+    "arguments": [
+      "ll — alias to remove"
+    ],
+    "keywords": [
+      "alias",
+      "remove",
+      "delete",
+      "shortcut",
+      "shell"
+    ],
+    "related": [
+      "alias",
+      "type"
+    ],
+    "risk": "Changes only current shell alias state; saved startup definitions remain.",
+    "source": "help unalias"
+  },
+  {
+    "id": "linux:type",
+    "domain": "linux",
+    "kind": "command",
+    "name": "type",
+    "category": "Shell",
+    "summary": "Show how Bash would interpret a command name.",
+    "details": "Shows functions, aliases, builtins and executable paths that match the given name. Especially useful when an installed old executable shadows a newer one.",
+    "usage": "type -a ls",
+    "arguments": [
+      "-a — show all matches"
+    ],
+    "keywords": [
+      "command",
+      "executable",
+      "path",
+      "alias",
+      "function",
+      "lookup"
+    ],
+    "related": [
+      "command",
+      "which",
+      "alias"
+    ],
+    "risk": "Read-only example.",
+    "source": "help type"
+  },
+  {
+    "id": "linux:command",
+    "domain": "linux",
+    "kind": "command",
+    "name": "command",
+    "category": "Shell",
+    "summary": "Resolve or invoke a command using shell lookup rules.",
+    "details": "Shows how the current shell would resolve git. With no -v flag, command can bypass shell functions but still uses command resolution rules.",
+    "usage": "command -v git",
+    "arguments": [
+      "-v — print resolution"
+    ],
+    "keywords": [
+      "command",
+      "path",
+      "executable",
+      "lookup",
+      "installed",
+      "shell"
+    ],
+    "related": [
+      "type",
+      "which"
+    ],
+    "risk": "Read-only lookup example.",
+    "source": "help command"
+  },
+  {
+    "id": "linux:which",
+    "domain": "linux",
+    "kind": "command",
+    "name": "which",
+    "category": "Shell",
+    "summary": "Search the executable PATH for a command name.",
+    "details": "External implementations usually search PATH, not all Bash aliases and functions. Use command -v or type -a for shell-aware results.",
+    "usage": "which git",
+    "arguments": [
+      "git — command name"
+    ],
+    "keywords": [
+      "path",
+      "find",
+      "executable",
+      "command",
+      "installed"
+    ],
+    "related": [
+      "type",
+      "command"
+    ],
+    "risk": "Read-only example; output can differ from shell resolution.",
+    "source": "man which"
+  },
+  {
+    "id": "linux:env",
+    "domain": "linux",
+    "kind": "command",
+    "name": "env",
+    "category": "Shell",
+    "summary": "Run a command with modified environment variables.",
+    "details": "Applies the listed variable setting only to the invoked process. Running env with no command can expose the environment, including credentials.",
+    "usage": "env LC_ALL=C sort names.txt",
+    "arguments": [
+      "LC_ALL=C — temporary locale",
+      "sort names.txt — invoked command"
+    ],
+    "keywords": [
+      "environment",
+      "variables",
+      "locale",
+      "temporary",
+      "command"
+    ],
+    "related": [
+      "printenv",
+      "export",
+      "sort"
+    ],
+    "risk": "Runs a read-only sort; avoid printing complete environments.",
+    "source": "man env"
+  },
+  {
+    "id": "linux:printenv",
+    "domain": "linux",
+    "kind": "command",
+    "name": "printenv",
+    "category": "Shell",
+    "summary": "Read one or more environment variables.",
+    "details": "Prints the requested variable's value if set. PATH lists directories used for executable lookup; do not print secret environment variables unnecessarily.",
+    "usage": "printenv PATH",
+    "arguments": [
+      "PATH — variable name"
+    ],
+    "keywords": [
+      "environment",
+      "variable",
+      "path",
+      "shell",
+      "configuration"
+    ],
+    "related": [
+      "env",
+      "export",
+      "type"
+    ],
+    "risk": "Read-only; avoid exposing credentials in output.",
+    "source": "man printenv"
+  },
+  {
+    "id": "linux:export",
+    "domain": "linux",
+    "kind": "command",
+    "name": "export",
+    "category": "Shell",
+    "summary": "Make a shell variable available to child processes.",
+    "details": "Sets the variable in Bash and marks it for export. Changes apply to child processes launched after the assignment, not existing unrelated shells.",
+    "usage": "export EDITOR=nvim",
+    "arguments": [
+      "EDITOR=nvim — variable assignment"
+    ],
+    "keywords": [
+      "export",
+      "environment",
+      "shell",
+      "variable",
+      "editor"
+    ],
+    "related": [
+      "env",
+      "printenv"
+    ],
+    "risk": "Changes this shell's environment; choose an appropriate installed editor.",
+    "source": "help export"
+  },
+  {
+    "id": "linux:source",
+    "domain": "linux",
+    "kind": "command",
+    "name": "source",
+    "category": "Shell",
+    "summary": "Read and execute shell commands in the current Bash session.",
+    "details": "Use source ~/.bashrc to reload trusted Bash configuration if desired. Unlike executing a script as a child process, source can change current aliases and variables.",
+    "usage": "help source",
+    "arguments": [
+      "filename — script to read when actually sourcing"
+    ],
+    "keywords": [
+      "source",
+      "bashrc",
+      "reload",
+      "shell",
+      "configuration",
+      "script"
+    ],
+    "related": [
+      "alias",
+      "export",
+      "bash"
+    ],
+    "risk": "Help is read-only; sourcing a file executes its commands in your current shell.",
+    "source": "help source"
+  },
+  {
+    "id": "linux:set",
+    "domain": "linux",
+    "kind": "command",
+    "name": "set",
+    "category": "Shell",
+    "summary": "Inspect or adjust Bash shell options.",
+    "details": "Lists named shell options and their current state. Bash scripts often set options explicitly; changing errexit or nounset requires understanding expected failures.",
+    "usage": "set -o",
+    "arguments": [
+      "-o — list options when no option name follows"
+    ],
+    "keywords": [
+      "shell",
+      "options",
+      "configure",
+      "errexit",
+      "script",
+      "bash"
+    ],
+    "related": [
+      "shopt",
+      "bash"
+    ],
+    "risk": "Read-only option listing; other forms change shell behavior.",
+    "source": "help set"
+  },
+  {
+    "id": "linux:shopt",
+    "domain": "linux",
+    "kind": "command",
+    "name": "shopt",
+    "category": "Shell",
+    "summary": "Inspect or toggle Bash-specific shell options.",
+    "details": "Displays the command required to recreate the current state of the named option. nullglob controls unmatched glob expansion.",
+    "usage": "shopt -p nullglob",
+    "arguments": [
+      "-p — print settings",
+      "nullglob — option name"
+    ],
+    "keywords": [
+      "bash",
+      "shell",
+      "glob",
+      "options",
+      "configure"
+    ],
+    "related": [
+      "set",
+      "bash"
+    ],
+    "risk": "Read-only example; changing options can affect filename matching.",
+    "source": "help shopt"
+  },
+  {
+    "id": "linux:read",
+    "domain": "linux",
+    "kind": "command",
+    "name": "read",
+    "category": "Shell",
+    "summary": "Read a line or fields from standard input into shell variables.",
+    "details": "Bash -r preserves backslashes; -p prints a prompt when reading from a terminal. Quote variables when using the result in other commands.",
+    "usage": "read -r -p \"Name: \" name",
+    "arguments": [
+      "-r — raw backslashes",
+      "-p — prompt",
+      "name — destination variable"
+    ],
+    "keywords": [
+      "read",
+      "input",
+      "prompt",
+      "shell",
+      "variable"
+    ],
+    "related": [
+      "printf",
+      "bash"
+    ],
+    "risk": "Waits for input and changes a shell variable.",
+    "source": "help read"
+  },
+  {
+    "id": "linux:test",
+    "domain": "linux",
+    "kind": "command",
+    "name": "test",
+    "category": "Shell",
+    "summary": "Evaluate a condition and return a shell exit status.",
+    "details": "Returns success for a true condition. -f checks a regular file; -d checks a directory. Bracket syntax [ ... ] is closely related.",
+    "usage": "test -f notes.txt && printf '%s\\n' 'File exists'",
+    "arguments": [
+      "-f — regular file exists",
+      "&& — run next command on success"
+    ],
+    "keywords": [
+      "condition",
+      "check",
+      "file",
+      "exists",
+      "shell",
+      "boolean"
+    ],
+    "related": [
+      "stat",
+      "bash"
+    ],
+    "risk": "Read-only example.",
+    "source": "help test"
+  },
+  {
+    "id": "linux:bash",
+    "domain": "linux",
+    "kind": "command",
+    "name": "bash",
+    "category": "Shell",
+    "summary": "Start Bash or inspect its shell version.",
+    "details": "Bash is a shell and scripting language. Use bash -n script.sh to syntax-check a trusted script without normal execution.",
+    "usage": "bash --version",
+    "arguments": [
+      "--version — print version",
+      "-n — syntax-check scripts"
+    ],
+    "keywords": [
+      "bash",
+      "shell",
+      "scripting",
+      "interpreter",
+      "version"
+    ],
+    "related": [
+      "source",
+      "set",
+      "alias"
+    ],
+    "risk": "Version query is read-only; executing a script runs its commands.",
+    "source": "man bash"
+  },
+  {
+    "id": "linux:tmux",
+    "domain": "linux",
+    "kind": "command",
+    "name": "tmux",
+    "category": "Terminal",
+    "summary": "Manage persistent terminal sessions, windows and panes.",
+    "details": "Start a named session with tmux new-session -s dev, detach with Ctrl+B then d, and return with tmux attach -t dev. A new window can be created with Ctrl+B then c.",
+    "usage": "tmux list-sessions",
+    "arguments": [
+      "list-sessions — show existing sessions",
+      "attach -t — attach by name"
+    ],
+    "keywords": [
+      "tmux",
+      "terminal",
+      "session",
+      "attach",
+      "detach",
+      "windows",
+      "panes",
+      "multiplexer",
+      "resume",
+      "return",
+      "reattach"
+    ],
+    "related": [
+      "screen",
+      "jobs"
+    ],
+    "risk": "Lists sessions; creating or killing sessions affects running terminal programs.",
+    "source": "man tmux"
+  },
+  {
+    "id": "linux:screen",
+    "domain": "linux",
+    "kind": "command",
+    "name": "screen",
+    "category": "Terminal",
+    "summary": "Manage persistent terminal sessions using GNU Screen.",
+    "details": "Lists available sessions; screen -r SESSION resumes a detached one. GNU Screen and tmux have different key bindings.",
+    "usage": "screen -ls",
+    "arguments": [
+      "-ls — list sessions"
+    ],
+    "keywords": [
+      "screen",
+      "terminal",
+      "session",
+      "detach",
+      "attach",
+      "multiplexer"
+    ],
+    "related": [
+      "tmux",
+      "jobs"
+    ],
+    "risk": "Read-only listing; attaching or terminating sessions affects terminal programs.",
+    "source": "man screen"
+  },
+  {
+    "id": "linux:fzf",
+    "domain": "linux",
+    "kind": "command",
+    "name": "fzf",
+    "category": "Terminal",
+    "summary": "Interactively filter a list using fuzzy text matching.",
+    "details": "An optional fuzzy finder. Pipe in candidate lines, type to narrow results, select with Enter or cancel with Esc.",
+    "usage": "printf '%s\\n' alpha beta gamma | fzf",
+    "arguments": [
+      "standard input — candidate list"
+    ],
+    "keywords": [
+      "fuzzy",
+      "find",
+      "search",
+      "filter",
+      "interactive",
+      "terminal"
+    ],
+    "related": [
+      "grep",
+      "rg",
+      "find"
+    ],
+    "risk": "The example selects text; later pipeline commands may act on that selection.",
+    "source": "man fzf"
+  },
+  {
+    "id": "linux:nvim",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nvim",
+    "category": "Terminal",
+    "summary": "Open files with the Neovim terminal editor.",
+    "details": "Press i to insert, Esc to leave insert mode and :wq to save and quit. To quit without saving known changes, use :q! intentionally.",
+    "usage": "nvim notes.txt",
+    "arguments": [
+      "notes.txt — file to edit"
+    ],
+    "keywords": [
+      "neovim",
+      "vim",
+      "editor",
+      "edit",
+      "text",
+      "code"
+    ],
+    "related": [
+      "vim",
+      "nano"
+    ],
+    "risk": "Saving modifies a file; opening does not normally modify its contents.",
+    "source": "man nvim"
+  },
+  {
+    "id": "linux:vim",
+    "domain": "linux",
+    "kind": "command",
+    "name": "vim",
+    "category": "Terminal",
+    "summary": "Edit text using Vim's modal interface.",
+    "details": "Use i for insert mode, Esc for normal mode, :w to save and :q to quit. Optional plugins and configuration can affect behavior.",
+    "usage": "vim notes.txt",
+    "arguments": [
+      "notes.txt — file to edit"
+    ],
+    "keywords": [
+      "vim",
+      "editor",
+      "text",
+      "modal",
+      "edit",
+      "code"
+    ],
+    "related": [
+      "nvim",
+      "nano"
+    ],
+    "risk": "Saving changes the file; avoid trusted-data exposure in plugins.",
+    "source": "man vim"
+  },
+  {
+    "id": "linux:nano",
+    "domain": "linux",
+    "kind": "command",
+    "name": "nano",
+    "category": "Terminal",
+    "summary": "Edit a text file in a beginner-friendly terminal editor.",
+    "details": "Use the displayed keyboard shortcuts. Ctrl+O writes a file and Ctrl+X exits; Ctrl+X may prompt when unsaved changes exist.",
+    "usage": "nano notes.txt",
+    "arguments": [
+      "notes.txt — file to edit"
+    ],
+    "keywords": [
+      "nano",
+      "terminal",
+      "text",
+      "editing",
+      "file"
+    ],
+    "related": [
+      "vim",
+      "nvim"
+    ],
+    "risk": "Saving can modify the file; review changes before writing.",
+    "source": "man nano"
+  },
+  {
+    "id": "linux:clear",
+    "domain": "linux",
+    "kind": "command",
+    "name": "clear",
+    "category": "Terminal",
+    "summary": "Clear the visible terminal display.",
+    "details": "Typically sends terminal control sequences to clear the screen; behavior for scrollback depends on terminal and implementation.",
+    "usage": "clear",
+    "arguments": [
+      "no arguments — clear display"
+    ],
+    "keywords": [
+      "clear",
+      "screen",
+      "terminal",
+      "display"
+    ],
+    "related": [
+      "reset"
+    ],
+    "risk": "Does not delete files; scrollback may still retain information.",
+    "source": "man clear"
+  },
+  {
+    "id": "linux:reset",
+    "domain": "linux",
+    "kind": "command",
+    "name": "reset",
+    "category": "Terminal",
+    "summary": "Reinitialize a terminal that behaves incorrectly.",
+    "details": "Useful if raw control characters leave the terminal display in an unusual state. It updates terminal settings and may clear display contents.",
+    "usage": "reset",
+    "arguments": [
+      "no arguments — reset terminal settings"
+    ],
+    "keywords": [
+      "terminal",
+      "reset",
+      "repair",
+      "display",
+      "characters"
+    ],
+    "related": [
+      "clear",
+      "stty"
+    ],
+    "risk": "Changes terminal state, not files.",
+    "source": "man reset"
+  },
+  {
+    "id": "linux:stty",
+    "domain": "linux",
+    "kind": "command",
+    "name": "stty",
+    "category": "Terminal",
+    "summary": "Inspect terminal line settings.",
+    "details": "Prints terminal modes, control keys, speeds and other settings for the connected TTY. It may fail if input is not attached to a terminal.",
+    "usage": "stty -a",
+    "arguments": [
+      "-a — display all current settings"
+    ],
+    "keywords": [
+      "terminal",
+      "tty",
+      "settings",
+      "input",
+      "keyboard"
+    ],
+    "related": [
+      "reset",
+      "clear"
+    ],
+    "risk": "Read-only example; setting modes can make the terminal difficult to use.",
+    "source": "man stty"
+  },
+  {
+    "id": "linux:psql",
+    "domain": "linux",
+    "kind": "command",
+    "name": "psql",
+    "category": "Database",
+    "summary": "Connect to PostgreSQL using its terminal client.",
+    "details": "Connect to an authorized database. Inside psql, use \\dt to list tables, \\d followed by a table to inspect it, and \\q to quit. CodeLex has SQL query references.",
+    "usage": "psql -h localhost -U john -d practice",
+    "arguments": [
+      "-h — server host",
+      "-U — database role",
+      "-d — database name"
+    ],
+    "keywords": [
+      "postgresql",
+      "postgres",
+      "sql",
+      "database",
+      "connect",
+      "terminal",
+      "client",
+      "list",
+      "tables"
+    ],
+    "related": [
+      "pg_isready",
+      "pg_dump",
+      "pg_restore",
+      "sqlite3"
+    ],
+    "risk": "Requires an authorized database account. Never paste credentials into command history.",
+    "source": "man psql"
+  },
+  {
+    "id": "linux:sqlite3",
+    "domain": "linux",
+    "kind": "command",
+    "name": "sqlite3",
+    "category": "Database",
+    "summary": "Open and query a local SQLite database from the terminal.",
+    "details": "Read-only mode avoids accidentally editing an existing database. Inside the shell, .tables lists tables, .schema shows definitions, and .quit exits.",
+    "usage": "sqlite3 -readonly practice.db",
+    "arguments": [
+      "-readonly — open read-only",
+      "practice.db — database file"
+    ],
+    "keywords": [
+      "sqlite",
+      "database",
+      "sql",
+      "terminal",
+      "query",
+      "tables",
+      "client",
+      "list"
+    ],
+    "related": [
+      "psql"
+    ],
+    "risk": "Read-only mode requires an existing database file; queries may expose private data.",
+    "source": "man sqlite3"
+  },
+  {
+    "id": "linux:pg_isready",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pg_isready",
+    "category": "Database",
+    "summary": "Check whether a PostgreSQL server is accepting connections.",
+    "details": "Reports server readiness status. Acceptance of connections does not prove that your account can authenticate or access a given database.",
+    "usage": "pg_isready -h localhost -p 5432",
+    "arguments": [
+      "-h — host",
+      "-p — port"
+    ],
+    "keywords": [
+      "postgresql",
+      "database",
+      "server",
+      "status",
+      "health",
+      "connectivity"
+    ],
+    "related": [
+      "psql",
+      "ss"
+    ],
+    "risk": "Makes a readiness check; only use hosts you are authorized to inspect.",
+    "source": "man pg_isready"
+  },
+  {
+    "id": "linux:pg_dump",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pg_dump",
+    "category": "Database",
+    "summary": "Create a logical backup archive of one PostgreSQL database.",
+    "details": "Custom format can be inspected and restored with pg_restore. Use a compatible client version and protect archives that contain private records.",
+    "usage": "pg_dump -Fc -f practice.dump practice",
+    "arguments": [
+      "-Fc — custom archive format",
+      "-f — output filename",
+      "practice — database"
+    ],
+    "keywords": [
+      "postgresql",
+      "database",
+      "backup",
+      "export",
+      "dump",
+      "archive"
+    ],
+    "related": [
+      "pg_restore",
+      "psql"
+    ],
+    "risk": "Writes a database backup that may contain sensitive data; choose a safe destination.",
+    "source": "man pg_dump"
+  },
+  {
+    "id": "linux:pg_restore",
+    "domain": "linux",
+    "kind": "command",
+    "name": "pg_restore",
+    "category": "Database",
+    "summary": "Inspect or restore PostgreSQL archive backups.",
+    "details": "Lists archive contents without restoring data. To restore later, use a deliberately created empty destination database with appropriate credentials.",
+    "usage": "pg_restore --list practice.dump",
+    "arguments": [
+      "--list — display archive contents",
+      "practice.dump — backup path"
+    ],
+    "keywords": [
+      "postgresql",
+      "database",
+      "restore",
+      "backup",
+      "recovery",
+      "archive"
+    ],
+    "related": [
+      "pg_dump",
+      "psql"
+    ],
+    "risk": "Listing is read-only; actual restore changes the destination database.",
+    "source": "man pg_restore"
+  },
+  {
+    "id": "linux:mysql",
+    "domain": "linux",
+    "kind": "command",
+    "name": "mysql",
+    "category": "Database",
+    "summary": "Connect to a MySQL-compatible database from a terminal.",
+    "details": "The -p flag prompts interactively for a password. Compatibility and available features differ between MySQL and MariaDB clients.",
+    "usage": "mysql -h localhost -u john -p practice",
+    "arguments": [
+      "-h — host",
+      "-u — user",
+      "-p — prompt for password",
+      "practice — database"
+    ],
+    "keywords": [
+      "mysql",
+      "mariadb",
+      "database",
+      "sql",
+      "connect",
+      "client"
+    ],
+    "related": [
+      "psql",
+      "sqlite3"
+    ],
+    "risk": "Only connect to an authorized database; avoid including passwords on the command line.",
+    "source": "man mysql"
   }
 ]
