@@ -15,12 +15,12 @@ import (
 	"github.com/j-verb/linux-explorer/internal/reference"
 )
 
-const resultLimit = 100
+const resultLimit = 500
 
 var (
-	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("42"))
-	faintStyle = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "240", Dark: "245"})
-	activeStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("231")).Background(lipgloss.Color("24"))
+	titleStyle   = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("42"))
+	faintStyle   = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "240", Dark: "245"})
+	activeStyle  = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("231")).Background(lipgloss.Color("24"))
 	warningStyle = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "130", Dark: "214"})
 )
 
@@ -219,7 +219,7 @@ func (m Model) View() string {
 	start := 0
 	n := m.listHeight()
 	if m.selected >= n {
-		start = m.selected-n+1
+		start = m.selected - n + 1
 	}
 	end := min(len(m.results), start+n)
 	rows := make([]string, 0, n)
@@ -247,6 +247,6 @@ func (m Model) View() string {
 	if m.notice != "" {
 		footer = m.notice
 	}
-	footer = lipgloss.NewStyle().MaxWidth(m.width-1).Render(footer)
+	footer = lipgloss.NewStyle().MaxWidth(m.width - 1).Render(footer)
 	return strings.Join([]string{header, m.input.View(), heading, body, faintStyle.Render(footer)}, "\n")
 }
