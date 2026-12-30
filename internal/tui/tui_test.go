@@ -27,8 +27,8 @@ func TestNavigationAndSearch(t *testing.T) {
 		m = next.(Model)
 	}
 	update(tea.WindowSizeMsg{Width: 100, Height: 25})
-	if len(m.results) < 2 || m.selected != 0 {
-		t.Fatal("expected initial catalog and selection")
+	if len(m.results) != len(entries) || m.selected != 0 {
+		t.Fatalf("expected all %d entries and initial selection; got %d", len(entries), len(m.results))
 	}
 	update(tea.KeyMsg{Type: tea.KeyDown})
 	if m.selected != 1 {
