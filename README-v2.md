@@ -1,6 +1,7 @@
 # Linux Explorer — Go / SQLite preview
 
-This is the first stage of the Linux Explorer redesign. It adds the Go command
+This is the expanded Go/SQLite Linux Explorer preview, with 227 curated command
+references. It adds the Go command
 dictionary **alongside**, not in place of, the original Bash program. The
 existing Debian package and legacy `./linux-explorer` script are unchanged.
 
@@ -30,6 +31,18 @@ manual/TLDR viewers have their own installation and network requirements.
 
 **Do not use `go build -o linux-explorer`**: that filename already belongs to
 the original tracked Bash program. Build into the ignored `build/` directory.
+When updating a clone, run `git pull --ff-only` from the repository root and
+repeat the build. Always launch `./build/linux-explorer` for the Go preview.
+
+Optional: install the preview under a separate user-local name so it does not
+replace the legacy Bash utility:
+
+```bash
+install -Dm755 build/linux-explorer ~/.local/bin/linux-explorer-go
+tmux new-window -n Linux "$HOME/.local/bin/linux-explorer-go"
+```
+
+Repeat the install whenever you rebuild.
 
 ## Use
 
@@ -39,6 +52,10 @@ the original tracked Bash program. Build into the ignored `build/` directory.
 ./build/linux-explorer search "what is eating up all my hard drive space?"
 ./build/linux-explorer search "delete a folder"
 ./build/linux-explorer show df
+./build/linux-explorer search "attach terminal session"
+./build/linux-explorer search "postgresql database backup"
+./build/linux-explorer show tmux
+./build/linux-explorer show psql
 ./build/linux-explorer list
 ./build/linux-explorer --help
 ```
@@ -59,6 +76,32 @@ explicitly launch documentation viewers; search itself does not launch commands.
 
 The legacy Bash program remains available with `./linux-explorer grep` and still
 provides its installed-command lookup, menus and online cheat-sheet option.
+
+## Catalog coverage
+
+The Go preview includes 227 curated commands (51 original, 176 new):
+
+| Category | Commands |
+| --- | ---: |
+| Files and Text | 63 |
+| Storage | 17 |
+| Permissions and Administration | 16 |
+| Processes and System | 44 |
+| Network | 19 |
+| Packages and Archives | 16 |
+| Development | 19 |
+| Shell and Terminal | 25 |
+| Database | 6 |
+| Documentation | 2 |
+
+Coverage includes shell history and aliases, tmux and terminal editors, build
+and debugging tools, distro/package inspection, networking, storage,
+PostgreSQL and SQLite client utilities. Each entry contains a description,
+a command example, arguments, safety notes, searchable keywords and a local
+documentation reference. Some commands are Bash builtins: use `help NAME` in
+Bash when a standalone manual is not available. Optional packages may need
+installation for the example commands to run, but the reference remains
+available offline. CodeLex is the complementary SQL/programming dictionary.
 
 ## Architecture
 
@@ -93,7 +136,7 @@ may need to be shortened.
 Edit `internal/catalog/linux.json` and add a record matching its existing
 structure. Give it a unique `linux:command` ID, a plain-language definition,
 a real example, argument notes, common search terms, and a specific safety
-note. Rebuild after edits. The starter catalog includes only curated commands;
+note. Rebuild after edits. The catalog includes only curated commands;
 it is not a list of everything installed on the machine. Some related names
 are not indexed yet and some commands require optional packages.
 
@@ -104,7 +147,9 @@ are not indexed yet and some commands require optional packages.
 - `search "find large files"` includes find, du and ncdu.
 - `search "what is eating up all my hard drive space?"` includes df and du.
 - `search "delete a folder"` includes rmdir and a destructive-operation warning.
-- Exact `df` is ranked first for a search of `df`.
+- Exact `df`, `tmux`, and `psql` are ranked first for exact-name searches.
+- Browse the complete 227-command list in the TUI and direct CLI.
+- Search for terminal sessions, JSON parsing, package inventory and PostgreSQL backups.
 - Unknown terms produce a friendly no-match message.
 - Typing, replacing a query, arrow navigation, scrolling, resize (wide and
   narrow), and quitting work in the TUI.
@@ -112,7 +157,7 @@ are not indexed yet and some commands require optional packages.
 - Search runs offline without writing to the current directory.
 - Legacy Bash source and packaging remain unchanged.
 
-The first preview is intentionally limited to curated reference content.
+The expanded preview is intentionally limited to curated reference content.
 Favorites, distro filters, automatic man-page indexing, package inventory,
 are future work. The project owner built and tested this preview locally and
 reported successful search checks and unit tests. Automated CI verification
