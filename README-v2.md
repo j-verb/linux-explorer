@@ -70,8 +70,12 @@ Type your question in the terminal search box. The results update as you type.
 | F2 | Open the selected command in the installed TLDR client |
 | Esc / Ctrl+C | Quit |
 
-At narrower terminal widths, results appear above the details instead of next
-to them. Examples are displayed but never executed. The man and TLDR buttons
+The Go interface shares CodeLex’s color palette, bordered search/results/reference
+panels, selection highlight, and shaded example blocks. At narrower terminal
+widths, results stack above the reference, and very small panes use a compact
+layout (minimum 35 columns by 12 rows). Example commands appear before lengthy
+explanations; Page Up/Down scroll the reference without changing the selected
+command. Examples are displayed but never executed. The man and TLDR buttons
 explicitly launch documentation viewers; search itself does not launch commands.
 
 The legacy Bash program remains available with `./linux-explorer grep` and still
@@ -153,6 +157,8 @@ are not indexed yet and some commands require optional packages.
 - Unknown terms produce a friendly no-match message.
 - Typing, replacing a query, arrow navigation, scrolling, resize (wide and
   narrow), and quitting work in the TUI.
+- The CodeLex-style search, results and reference panels fit the terminal;
+  F1 man and F2 tldr remain visible even in a 35×12 compact pane.
 - F1/F2 either open documentation or show an informative unavailable message.
 - Search runs offline without writing to the current directory.
 - Legacy Bash source and packaging remain unchanged.
